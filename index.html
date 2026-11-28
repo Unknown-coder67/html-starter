@@ -276,7 +276,7 @@ body {
         --m-about-lift: calc(var(--m-hero-h) * -0.08);   /* more negative = About sits higher */
         --m-grad-top: #f3f7fc;
         --m-grad-bottom: #eef5fd;
-        --m-banner: url("/desktop-banner.jpg");
+        --m-banner: #0d122b;
         --m-eoq: url("/desktop-eoq-bg.jpg");
     }
     .m-only .m-dim { opacity: 1; }
@@ -298,6 +298,11 @@ body {
     .m-only .hero h1 { margin-left: 50vw; }
     .m-only .hero h1 { font-size: clamp(24px, 2.6vw, 48px); }
     .m-only .hero .bar { width: 5vw; height: max(4px, .55vw); margin: 1.5vw 0 0; }
+
+
+    .m-only .hero::before {
+     background: #0d122b;
+   }
 
     /* About (left) + What We Celebrate (right) */
     .m-only .m-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr); align-items: start; }
