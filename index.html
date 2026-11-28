@@ -295,11 +295,16 @@ body {
 
     /* hero */
     .m-only .hero { padding: calc(var(--m-hero-h) * .14) 0 0 0; text-align: center; }
-    .m-only .hero h1 { display: inline-block; margin-left: 0 !important; text-align: left; }
-    .m-only .hero h1 { font-size: clamp(24px, 2.6vw, 48px); }
     .m-only .hero h1 {
-    color: #ffffff;          /* ← change this to whatever color you want */
-    }
+    margin-left: 0 !important;
+    text-align: center;
+    white-space: nowrap;
+    font-size: clamp(24px, 2.6vw, 48px);
+       color: #ffffff;
+      }
+   .m-only .hero h1 br {
+       display: none;                 /* hides the line break → single line on desktop only */
+   }
     .m-only .hero .bar { width: 5vw; height: max(4px, .55vw); margin: 1.5vw 0 0; }
 
 
