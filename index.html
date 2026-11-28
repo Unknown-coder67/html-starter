@@ -296,8 +296,8 @@ body {
 .m-only .hero {
     padding: 0;
     display: flex;
-    align-items: center;          /* vertical center */
-    justify-content: center;      /* horizontal center */
+    align-items: center;
+    justify-content: center;
     text-align: center;
 }
 .m-only .hero h1 {
@@ -308,8 +308,7 @@ body {
     color: #ffffff;
 }
 .m-only .hero h1 br {
-    content: " ";                 /* replaces the line break with a normal space */
-    display: inline;
+    display: none;                /* ← this is the important change */
 }
    
 .m-only .hero .bar { width: 5vw; height: max(4px, .55vw); margin: 1.5vw 0 0; }
@@ -607,7 +606,7 @@ body {
     <div class="m-top">
     <section class="hero hero-d">
         <div class="wrap">
-            <h1 class="tw" aria-label="Caring with Every Heartbeat">Caring with<br>Every <span class="accent">Heartbeat<svg class="ecg" viewBox="0 0 100 30" fill="none" stroke="#14c8f0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M0 15H30L38 6L47 26L57 1L66 28L73 15H100"/></svg></span></h1>
+            <h1 class="tw" aria-label="Caring with Every Heartbeat">Caring with <br>Every <span class="accent">Heartbeat<svg class="ecg" viewBox="0 0 100 30" fill="none" stroke="#14c8f0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M0 15H30L38 6L47 26L57 1L66 28L73 15H100"/></svg></span></h1>
         </div>
     </section>
 
