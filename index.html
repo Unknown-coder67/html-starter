@@ -294,8 +294,8 @@ body {
     .m-only .m-menu-list svg.chev { width: 12px; height: 12px; }
 
     /* hero */
-    .m-only .hero { padding: calc(var(--m-hero-h) * .14) 0 0 calc(var(--d-gutter) + 67px); text-align: left; } .m-only .hero h1 { margin-left: 0; }
-    .m-only .hero h1 { margin-left: 50vw; }
+    .m-only .hero { padding: calc(var(--m-hero-h) * .14) 0 0 0; text-align: center; }
+    .m-only .hero h1 { margin-left: 0 !important; text-align: center; }
     .m-only .hero h1 { font-size: clamp(24px, 2.6vw, 48px); }
     .m-only .hero h1 {
     color: #ffffff;          /* ← change this to whatever color you want */
@@ -316,7 +316,7 @@ body {
     .m-only .about .bar { width: 55px; height: 5px; margin: 14px 0 18px; }
     .m-only .about p { font-size: clamp(14px, .95vw, 18px); max-width: 550px; }
 
-    .m-only .values { grid-column: 2; padding: 0 var(--d-gutter) 28px 0; }
+    .m-only .values { grid-column: 2; padding: 0 var(--d-gutter) 28px 0; margin-top: var(--m-about-lift); }
     .m-only .values .wrap { padding: 4px 18px 0 44px; border-left: 1px solid rgba(8, 36, 91, .28); }
     .m-only .values-title { font-size: clamp(16px, 1.25vw, 22px); gap: 40px; margin-bottom: 14px; }
     .m-only .values-title::before, .m-only .values-title::after { width: clamp(40px, 3.75vw, 72px); }
