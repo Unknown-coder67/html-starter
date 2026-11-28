@@ -270,10 +270,10 @@ body {
 @media (min-width: 701px) {
     .m-only {
         --d-gutter: max(24px, calc((100vw - 1330px) / 2));
-        --m-hero-h: clamp(420px, 32vw, 620px);
+        --m-hero-h: clamp(320px, 24vw, 480px);          /* shorter banner – adjust numbers as you like */
         --m-wave-h: calc(var(--m-hero-h) * 1.55);
         --m-wave-top: calc(var(--m-hero-h) * -0.47);
-        --m-about-lift: calc(var(--m-hero-h) * -0.08);   /* more negative = About sits higher */
+        --m-about-lift: 0px;                            /* ← stop pulling About up */
         --m-grad-top: #f3f7fc;
         --m-grad-bottom: #eef5fd;
         --m-banner: #0d122b;
@@ -297,6 +297,9 @@ body {
     .m-only .hero { padding: calc(var(--m-hero-h) * .14) 0 0 calc(var(--d-gutter) + 67px); text-align: left; } .m-only .hero h1 { margin-left: 0; }
     .m-only .hero h1 { margin-left: 50vw; }
     .m-only .hero h1 { font-size: clamp(24px, 2.6vw, 48px); }
+    .m-only .hero h1 {
+    color: #ffffff;          /* ← change this to whatever color you want */
+    }
     .m-only .hero .bar { width: 5vw; height: max(4px, .55vw); margin: 1.5vw 0 0; }
 
 
