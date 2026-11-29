@@ -172,92 +172,184 @@ body {
     background: var(--m-banner);   /* solid #0d122b */
 }
 
-/* ---- ambient overhead light (subtle; real glow is on the letters) ---- */
+/* ---- REALISTIC SPOTLIGHT: overhead cone + live letter emission ---- */
+
+/* 1) Physical spotlight beam from above (banner atmosphere) */
 .m-only .hero::after {
     content: "";
     position: absolute;
     left: 50%;
-    top: -40%;
+    top: -45%;
     transform: translateX(-50%);
-    width: min(900px, 130%);
-    height: 140%;
+    width: min(1000px, 150%);
+    height: 175%;
     z-index: -1;
     pointer-events: none;
-    background: radial-gradient(
-        ellipse 50% 45% at 50% 20%,
-        rgba(255, 255, 255, 0.10) 0%,
-        rgba(20, 200, 240, 0.05) 40%,
-        transparent 70%
-    );
+    background:
+        /* wide soft falloff from ceiling */
+        radial-gradient(
+            ellipse 58% 52% at 50% 8%,
+            rgba(255, 255, 255, 0.20) 0%,
+            rgba(220, 240, 255, 0.12) 22%,
+            rgba(20, 200, 240, 0.07) 42%,
+            transparent 68%
+        ),
+        /* tighter beam aimed at the text line */
+        radial-gradient(
+            ellipse 32% 28% at 50% 42%,
+            rgba(255, 255, 255, 0.14) 0%,
+            rgba(20, 200, 240, 0.08) 38%,
+            transparent 70%
+        );
+    animation: beamBreathe 5s ease-in-out infinite;
+}
+@keyframes beamBreathe {
+    0%, 100% { opacity: 0.82; }
+    50%      { opacity: 1; }
+}
+@media (min-width: 701px) {
+    .m-only .hero::after {
+        top: -38%;
+        width: min(1200px, 130%);
+        height: 165%;
+        background:
+            radial-gradient(
+                ellipse 52% 48% at 50% 6%,
+                rgba(255, 255, 255, 0.24) 0%,
+                rgba(220, 240, 255, 0.14) 24%,
+                rgba(20, 200, 240, 0.08) 44%,
+                transparent 70%
+            ),
+            radial-gradient(
+                ellipse 28% 24% at 50% 46%,
+                rgba(255, 255, 255, 0.16) 0%,
+                rgba(20, 200, 240, 0.09) 40%,
+                transparent 72%
+            );
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .m-only .hero::after { animation: none; opacity: 0.92; }
 }
 
-/* ---- LIVE letter glow: light emits from each typed character in realtime ---- */
+/* 2) Live emission on typed letters — light hits from above */
 .m-only .hero h1 .tw-ch {
     display: inline-block;
-    transition: text-shadow 0.15s ease, color 0.15s ease, filter 0.15s ease;
+    position: relative;
+    color: rgba(255, 255, 255, 0.22);          /* untyped: almost invisible in the dark */
+    text-shadow: none;
+    transition: color 0.08s linear;
 }
 .m-only .hero h1 .tw-ch.on {
-    animation: letterLightUp 0.55s ease-out forwards;
-    text-shadow:
-        0 0 6px rgba(255, 255, 255, 0.85),
-        0 0 14px rgba(255, 255, 255, 0.45),
-        0 0 28px rgba(20, 200, 240, 0.35),
-        0 0 48px rgba(20, 200, 240, 0.18);
+    color: #ffffff;
+    animation: letterCatchLight 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
-/* stronger cyan emission on Heartbeat letters */
+/* Heartbeat (accent) — cyan under the same overhead light */
+.m-only .hero h1 .accent .tw-ch {
+    color: rgba(20, 200, 240, 0.18);
+}
 .m-only .hero h1 .accent .tw-ch.on {
-    text-shadow:
-        0 0 6px rgba(255, 255, 255, 0.9),
-        0 0 12px rgba(20, 200, 240, 0.85),
-        0 0 24px rgba(20, 200, 240, 0.55),
-        0 0 42px rgba(20, 200, 240, 0.3),
-        0 0 64px rgba(20, 200, 240, 0.15);
+    color: #14c8f0;
+    animation: letterCatchLightCyan 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
-@keyframes letterLightUp {
+
+/* Flash of specular highlight as the beam catches each new letter */
+@keyframes letterCatchLight {
     0% {
+        color: #ffffff;
         text-shadow:
-            0 0 2px rgba(255, 255, 255, 1),
-            0 0 8px rgba(255, 255, 255, 0.9),
-            0 0 20px rgba(20, 200, 240, 0.7),
-            0 0 40px rgba(20, 200, 240, 0.4);
-        filter: brightness(1.35);
+            0 -2px 4px rgba(255, 255, 255, 1),
+            0 0 8px rgba(255, 255, 255, 0.95),
+            0 0 18px rgba(255, 255, 255, 0.7),
+            0 0 32px rgba(20, 200, 240, 0.55),
+            0 4px 12px rgba(20, 200, 240, 0.25);
+        filter: brightness(1.45);
+    }
+    35% {
+        text-shadow:
+            0 -1px 3px rgba(255, 255, 255, 0.9),
+            0 0 10px rgba(255, 255, 255, 0.7),
+            0 0 22px rgba(20, 200, 240, 0.5),
+            0 0 40px rgba(20, 200, 240, 0.28),
+            0 6px 14px rgba(0, 0, 0, 0.15);
+        filter: brightness(1.2);
     }
     100% {
         text-shadow:
-            0 0 6px rgba(255, 255, 255, 0.85),
-            0 0 14px rgba(255, 255, 255, 0.45),
-            0 0 28px rgba(20, 200, 240, 0.35),
-            0 0 48px rgba(20, 200, 240, 0.18);
+            0 -1px 2px rgba(255, 255, 255, 0.55),
+            0 0 8px rgba(255, 255, 255, 0.4),
+            0 0 18px rgba(20, 200, 240, 0.32),
+            0 0 34px rgba(20, 200, 240, 0.16),
+            0 3px 8px rgba(0, 0, 0, 0.2);
         filter: brightness(1);
     }
 }
-/* caret itself emits light */
-.m-only .hero .tw-caret::after {
-    box-shadow:
-        0 0 8px 2px rgba(20, 200, 240, 0.9),
-        0 0 20px 4px rgba(20, 200, 240, 0.45),
-        0 0 36px 6px rgba(20, 200, 240, 0.2);
-}
-/* after full phrase is typed, keep a steady soft glow on all letters */
-.m-only .hero h1.tw-done .tw-ch.on {
-    animation: none;
-    text-shadow:
-        0 0 5px rgba(255, 255, 255, 0.7),
-        0 0 12px rgba(255, 255, 255, 0.35),
-        0 0 24px rgba(20, 200, 240, 0.28),
-        0 0 40px rgba(20, 200, 240, 0.12);
-}
-.m-only .hero h1.tw-done .accent .tw-ch.on {
-    text-shadow:
-        0 0 5px rgba(255, 255, 255, 0.8),
-        0 0 12px rgba(20, 200, 240, 0.7),
-        0 0 24px rgba(20, 200, 240, 0.4),
-        0 0 40px rgba(20, 200, 240, 0.2);
-}
-@media (prefers-reduced-motion: reduce) {
-    .m-only .hero h1 .tw-ch.on { animation: none; }
+@keyframes letterCatchLightCyan {
+    0% {
+        color: #7aefff;
+        text-shadow:
+            0 -2px 4px rgba(255, 255, 255, 1),
+            0 0 8px rgba(20, 200, 240, 1),
+            0 0 18px rgba(20, 200, 240, 0.85),
+            0 0 36px rgba(20, 200, 240, 0.55),
+            0 4px 14px rgba(20, 200, 240, 0.3);
+        filter: brightness(1.5);
+    }
+    35% {
+        text-shadow:
+            0 -1px 3px rgba(255, 255, 255, 0.85),
+            0 0 10px rgba(20, 200, 240, 0.9),
+            0 0 24px rgba(20, 200, 240, 0.55),
+            0 0 44px rgba(20, 200, 240, 0.3);
+        filter: brightness(1.25);
+    }
+    100% {
+        text-shadow:
+            0 -1px 2px rgba(255, 255, 255, 0.5),
+            0 0 8px rgba(20, 200, 240, 0.75),
+            0 0 20px rgba(20, 200, 240, 0.45),
+            0 0 36px rgba(20, 200, 240, 0.22),
+            0 3px 8px rgba(0, 0, 0, 0.18);
+        filter: brightness(1);
+    }
 }
 
+/* Steady illuminated state after the full line is typed */
+.m-only .hero h1.tw-done .tw-ch.on {
+    animation: none;
+    color: #ffffff;
+    text-shadow:
+        0 -1px 2px rgba(255, 255, 255, 0.5),
+        0 0 8px rgba(255, 255, 255, 0.35),
+        0 0 18px rgba(20, 200, 240, 0.28),
+        0 0 32px rgba(20, 200, 240, 0.14),
+        0 3px 8px rgba(0, 0, 0, 0.18);
+    filter: none;
+}
+.m-only .hero h1.tw-done .accent .tw-ch.on {
+    color: #14c8f0;
+    text-shadow:
+        0 -1px 2px rgba(255, 255, 255, 0.45),
+        0 0 8px rgba(20, 200, 240, 0.7),
+        0 0 18px rgba(20, 200, 240, 0.4),
+        0 0 32px rgba(20, 200, 240, 0.2),
+        0 3px 8px rgba(0, 0, 0, 0.16);
+}
+
+/* Caret = tip of the beam, brightest point */
+.m-only .hero .tw-caret::after {
+    background: #e8fbff;
+    box-shadow:
+        0 0 6px 1px rgba(255, 255, 255, 0.95),
+        0 0 14px 3px rgba(20, 200, 240, 0.85),
+        0 0 28px 6px rgba(20, 200, 240, 0.4),
+        0 0 48px 10px rgba(20, 200, 240, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .m-only .hero h1 .tw-ch.on,
+    .m-only .hero h1 .accent .tw-ch.on { animation: none; }
+}
 
     /* single-line tagline – Regular for “Caring with Every”, SemiBold for Heartbeat */
     .m-only .hero h1 {
