@@ -65,6 +65,9 @@ body {
 /* ================= HOME DESIGN (all screen sizes; desktop layout is added at the end) ================= */
 .m-only { display: none; }
 @media all {
+    html {
+        scrollbar-gutter: stable;
+    }
     html, body { background: #eff6fe; }
 
     .m-only {
@@ -570,13 +573,15 @@ body {
   margin-top: 0 !important;
 }
 
-/* On desktop the about lift is positive; reset it when collapsed */
+/* After hero collapse on desktop: keep About/Values slightly lower (not flush under header) */
 @media (min-width: 701px) {
   .m-only.hero-collapsed .about {
-    margin-top: 0 !important;
+    margin-top: 28px !important;
+    padding-top: 12px;
   }
   .m-only.hero-collapsed .values {
-    margin-top: 0 !important;
+    margin-top: 28px !important;
+    padding-top: 12px;
   }
 }
    
