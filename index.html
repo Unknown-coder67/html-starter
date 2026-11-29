@@ -169,69 +169,187 @@ body {
     position: absolute;
     inset: 0;
     z-index: -2;
-    background: var(--m-banner);
+    background: var(--m-banner);   /* solid #01132E */
 }
 
-/* ---- spotlight from above onto the hero text (mobile + desktop) ---- */
+/* ---- REALISTIC SPOTLIGHT: overhead cone + live letter emission ---- */
+
+/* 1) Physical spotlight beam from above (banner atmosphere) */
 .m-only .hero::after {
     content: "";
     position: absolute;
     left: 50%;
-    top: -30%;
+    top: -45%;
     transform: translateX(-50%);
-    width: min(920px, 140%);
-    height: 160%;
+    width: min(1000px, 150%);
+    height: 175%;
     z-index: -1;
     pointer-events: none;
     background:
-        /* main soft spotlight cone */
+        /* wide soft falloff from ceiling */
         radial-gradient(
-            ellipse 55% 50% at 50% 18%,
-            rgba(255, 255, 255, 0.22) 0%,
-            rgba(180, 230, 255, 0.12) 28%,
-            rgba(20, 200, 240, 0.06) 48%,
-            transparent 72%
+            ellipse 58% 52% at 50% 8%,
+            rgba(255, 255, 255, 0.20) 0%,
+            rgba(220, 240, 255, 0.12) 22%,
+            rgba(20, 200, 240, 0.07) 42%,
+            transparent 68%
         ),
-        /* tighter brighter core on the text */
+        /* tighter beam aimed at the text line */
         radial-gradient(
-            ellipse 28% 22% at 50% 48%,
-            rgba(255, 255, 255, 0.16) 0%,
-            rgba(20, 200, 240, 0.08) 40%,
+            ellipse 32% 28% at 50% 42%,
+            rgba(255, 255, 255, 0.14) 0%,
+            rgba(20, 200, 240, 0.08) 38%,
             transparent 70%
         );
-    opacity: 0.95;
-    animation: spotlightPulse 4.5s ease-in-out infinite;
+    animation: beamBreathe 5s ease-in-out infinite;
 }
-@keyframes spotlightPulse {
-    0%, 100% { opacity: 0.75; transform: translateX(-50%) scale(1); }
-    50%      { opacity: 1;    transform: translateX(-50%) scale(1.03); }
+@keyframes beamBreathe {
+    0%, 100% { opacity: 0.82; }
+    50%      { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) {
-    .m-only .hero::after { animation: none; opacity: 0.9; }
-}
-/* slightly stronger on desktop where the banner is taller */
 @media (min-width: 701px) {
     .m-only .hero::after {
-        top: -25%;
-        width: min(1100px, 120%);
-        height: 150%;
+        top: -38%;
+        width: min(1200px, 130%);
+        height: 165%;
         background:
             radial-gradient(
-                ellipse 50% 48% at 50% 15%,
-                rgba(255, 255, 255, 0.26) 0%,
-                rgba(180, 230, 255, 0.14) 30%,
-                rgba(20, 200, 240, 0.07) 50%,
-                transparent 74%
+                ellipse 52% 48% at 50% 6%,
+                rgba(255, 255, 255, 0.24) 0%,
+                rgba(220, 240, 255, 0.14) 24%,
+                rgba(20, 200, 240, 0.08) 44%,
+                transparent 70%
             ),
             radial-gradient(
-                ellipse 26% 20% at 50% 50%,
-                rgba(255, 255, 255, 0.18) 0%,
-                rgba(20, 200, 240, 0.09) 42%,
+                ellipse 28% 24% at 50% 46%,
+                rgba(255, 255, 255, 0.16) 0%,
+                rgba(20, 200, 240, 0.09) 40%,
                 transparent 72%
             );
     }
 }
+@media (prefers-reduced-motion: reduce) {
+    .m-only .hero::after { animation: none; opacity: 0.92; }
+}
 
+/* 2) Live emission on typed letters — light hits from above */
+.m-only .hero h1 .tw-ch {
+    display: inline-block;
+    position: relative;
+    color: rgba(255, 255, 255, 0.22);          /* untyped: almost invisible in the dark */
+    text-shadow: none;
+    transition: color 0.08s linear;
+}
+.m-only .hero h1 .tw-ch.on {
+    color: #ffffff;
+    animation: letterCatchLight 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+/* Heartbeat (accent) — cyan under the same overhead light */
+.m-only .hero h1 .accent .tw-ch {
+    color: rgba(20, 200, 240, 0.18);
+}
+.m-only .hero h1 .accent .tw-ch.on {
+    color: #14c8f0;
+    animation: letterCatchLightCyan 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+/* Flash of specular highlight as the beam catches each new letter */
+@keyframes letterCatchLight {
+    0% {
+        color: #ffffff;
+        text-shadow:
+            0 -2px 4px rgba(255, 255, 255, 1),
+            0 0 8px rgba(255, 255, 255, 0.95),
+            0 0 18px rgba(255, 255, 255, 0.7),
+            0 0 32px rgba(20, 200, 240, 0.55),
+            0 4px 12px rgba(20, 200, 240, 0.25);
+        filter: brightness(1.45);
+    }
+    35% {
+        text-shadow:
+            0 -1px 3px rgba(255, 255, 255, 0.9),
+            0 0 10px rgba(255, 255, 255, 0.7),
+            0 0 22px rgba(20, 200, 240, 0.5),
+            0 0 40px rgba(20, 200, 240, 0.28),
+            0 6px 14px rgba(0, 0, 0, 0.15);
+        filter: brightness(1.2);
+    }
+    100% {
+        text-shadow:
+            0 -1px 2px rgba(255, 255, 255, 0.55),
+            0 0 8px rgba(255, 255, 255, 0.4),
+            0 0 18px rgba(20, 200, 240, 0.32),
+            0 0 34px rgba(20, 200, 240, 0.16),
+            0 3px 8px rgba(0, 0, 0, 0.2);
+        filter: brightness(1);
+    }
+}
+@keyframes letterCatchLightCyan {
+    0% {
+        color: #7aefff;
+        text-shadow:
+            0 -2px 4px rgba(255, 255, 255, 1),
+            0 0 8px rgba(20, 200, 240, 1),
+            0 0 18px rgba(20, 200, 240, 0.85),
+            0 0 36px rgba(20, 200, 240, 0.55),
+            0 4px 14px rgba(20, 200, 240, 0.3);
+        filter: brightness(1.5);
+    }
+    35% {
+        text-shadow:
+            0 -1px 3px rgba(255, 255, 255, 0.85),
+            0 0 10px rgba(20, 200, 240, 0.9),
+            0 0 24px rgba(20, 200, 240, 0.55),
+            0 0 44px rgba(20, 200, 240, 0.3);
+        filter: brightness(1.25);
+    }
+    100% {
+        text-shadow:
+            0 -1px 2px rgba(255, 255, 255, 0.5),
+            0 0 8px rgba(20, 200, 240, 0.75),
+            0 0 20px rgba(20, 200, 240, 0.45),
+            0 0 36px rgba(20, 200, 240, 0.22),
+            0 3px 8px rgba(0, 0, 0, 0.18);
+        filter: brightness(1);
+    }
+}
+
+/* Steady illuminated state after the full line is typed */
+.m-only .hero h1.tw-done .tw-ch.on {
+    animation: none;
+    color: #ffffff;
+    text-shadow:
+        0 -1px 2px rgba(255, 255, 255, 0.5),
+        0 0 8px rgba(255, 255, 255, 0.35),
+        0 0 18px rgba(20, 200, 240, 0.28),
+        0 0 32px rgba(20, 200, 240, 0.14),
+        0 3px 8px rgba(0, 0, 0, 0.18);
+    filter: none;
+}
+.m-only .hero h1.tw-done .accent .tw-ch.on {
+    color: #14c8f0;
+    text-shadow:
+        0 -1px 2px rgba(255, 255, 255, 0.45),
+        0 0 8px rgba(20, 200, 240, 0.7),
+        0 0 18px rgba(20, 200, 240, 0.4),
+        0 0 32px rgba(20, 200, 240, 0.2),
+        0 3px 8px rgba(0, 0, 0, 0.16);
+}
+
+/* Caret = tip of the beam, brightest point */
+.m-only .hero .tw-caret::after {
+    background: #e8fbff;
+    box-shadow:
+        0 0 6px 1px rgba(255, 255, 255, 0.95),
+        0 0 14px 3px rgba(20, 200, 240, 0.85),
+        0 0 28px 6px rgba(20, 200, 240, 0.4),
+        0 0 48px 10px rgba(20, 200, 240, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .m-only .hero h1 .tw-ch.on,
+    .m-only .hero h1 .accent .tw-ch.on { animation: none; }
+}
 
     /* single-line tagline – Regular for “Caring with Every”, SemiBold for Heartbeat */
     .m-only .hero h1 {
@@ -254,6 +372,51 @@ body {
     .m-only .hero h1 br { display: none; }   /* always single line */
     .m-only .ecg { display: inline-block; width: 1.5em; height: .7em; margin-left: .22em; vertical-align: -.05em; overflow: visible; }
     .m-only .hero .bar { width: 10vw; height: max(3px, 1vw); margin: 2.4vw 0 0; }
+
+    /* ---- Jiwar Hospital subline under the tagline ---- */
+    .m-only .hero .wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .m-only .hero-subline {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.7em;
+        margin-top: 0.55em;
+        font-family: var(--font-regular) !important;
+        font-weight: 400 !important;
+        font-size: clamp(6.1px, 1.7vw, 11.6px); /* ~40% of h1 (60% smaller) */
+        line-height: 1.2;
+        letter-spacing: 0.12em;
+        text-transform: none;
+        color: rgba(255, 255, 255, 0.78);
+        white-space: nowrap;
+    }
+    .m-only .hero-subline::before,
+    .m-only .hero-subline::after {
+        content: "";
+        display: block;
+        height: 1px;
+        width: clamp(18px, 4.5vw, 42px);
+        background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.55),
+            transparent
+        );
+        opacity: 0.85;
+        flex: none;
+    }
+    .m-only .hero-subline::before {
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55));
+    }
+    .m-only .hero-subline::after {
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.55), transparent);
+    }
+
 
     /* ---- About ---- */
     .m-only .about { position: relative; z-index: 2; flex: none; margin-top: var(--m-about-lift); padding: 0; }
@@ -395,6 +558,18 @@ body {
 }
    
 .m-only .hero .bar { width: 5vw; height: max(4px, .55vw); margin: 1.5vw 0 0; }
+
+    .m-only .hero-subline {
+        font-size: clamp(9.6px, 1.04vw, 19.2px); /* ~40% of desktop h1 */
+        margin-top: 0.65em;
+        gap: 0.85em;
+        letter-spacing: 0.14em;
+    }
+    .m-only .hero-subline::before,
+    .m-only .hero-subline::after {
+        width: clamp(28px, 3.2vw, 56px);
+    }
+
 
 
     .m-only .hero::before {
@@ -712,6 +887,7 @@ body {
     <section class="hero hero-d">
         <div class="wrap">
             <h1 class="tw" aria-label="Caring with Every Heartbeat">Caring with Every <span class="accent">Heartbeat<svg class="ecg" viewBox="0 0 100 30" fill="none" stroke="#14c8f0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M0 15H30L38 6L47 26L57 1L66 28L73 15H100"/></svg></span></h1>
+            <p class="hero-subline">Jiwar Hospital</p>
         </div>
     </section>
 
