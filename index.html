@@ -172,64 +172,90 @@ body {
     background: var(--m-banner);   /* solid #0d122b */
 }
 
-/* ---- spotlight from above onto the hero text (mobile + desktop) ---- */
+/* ---- ambient overhead light (subtle; real glow is on the letters) ---- */
 .m-only .hero::after {
     content: "";
     position: absolute;
     left: 50%;
-    top: -30%;
+    top: -40%;
     transform: translateX(-50%);
-    width: min(920px, 140%);
-    height: 160%;
+    width: min(900px, 130%);
+    height: 140%;
     z-index: -1;
     pointer-events: none;
-    background:
-        /* main soft spotlight cone */
-        radial-gradient(
-            ellipse 55% 50% at 50% 18%,
-            rgba(255, 255, 255, 0.22) 0%,
-            rgba(180, 230, 255, 0.12) 28%,
-            rgba(20, 200, 240, 0.06) 48%,
-            transparent 72%
-        ),
-        /* tighter brighter core on the text */
-        radial-gradient(
-            ellipse 28% 22% at 50% 48%,
-            rgba(255, 255, 255, 0.16) 0%,
-            rgba(20, 200, 240, 0.08) 40%,
-            transparent 70%
-        );
-    opacity: 0.95;
-    animation: spotlightPulse 4.5s ease-in-out infinite;
+    background: radial-gradient(
+        ellipse 50% 45% at 50% 20%,
+        rgba(255, 255, 255, 0.10) 0%,
+        rgba(20, 200, 240, 0.05) 40%,
+        transparent 70%
+    );
 }
-@keyframes spotlightPulse {
-    0%, 100% { opacity: 0.75; transform: translateX(-50%) scale(1); }
-    50%      { opacity: 1;    transform: translateX(-50%) scale(1.03); }
+
+/* ---- LIVE letter glow: light emits from each typed character in realtime ---- */
+.m-only .hero h1 .tw-ch {
+    display: inline-block;
+    transition: text-shadow 0.15s ease, color 0.15s ease, filter 0.15s ease;
+}
+.m-only .hero h1 .tw-ch.on {
+    animation: letterLightUp 0.55s ease-out forwards;
+    text-shadow:
+        0 0 6px rgba(255, 255, 255, 0.85),
+        0 0 14px rgba(255, 255, 255, 0.45),
+        0 0 28px rgba(20, 200, 240, 0.35),
+        0 0 48px rgba(20, 200, 240, 0.18);
+}
+/* stronger cyan emission on Heartbeat letters */
+.m-only .hero h1 .accent .tw-ch.on {
+    text-shadow:
+        0 0 6px rgba(255, 255, 255, 0.9),
+        0 0 12px rgba(20, 200, 240, 0.85),
+        0 0 24px rgba(20, 200, 240, 0.55),
+        0 0 42px rgba(20, 200, 240, 0.3),
+        0 0 64px rgba(20, 200, 240, 0.15);
+}
+@keyframes letterLightUp {
+    0% {
+        text-shadow:
+            0 0 2px rgba(255, 255, 255, 1),
+            0 0 8px rgba(255, 255, 255, 0.9),
+            0 0 20px rgba(20, 200, 240, 0.7),
+            0 0 40px rgba(20, 200, 240, 0.4);
+        filter: brightness(1.35);
+    }
+    100% {
+        text-shadow:
+            0 0 6px rgba(255, 255, 255, 0.85),
+            0 0 14px rgba(255, 255, 255, 0.45),
+            0 0 28px rgba(20, 200, 240, 0.35),
+            0 0 48px rgba(20, 200, 240, 0.18);
+        filter: brightness(1);
+    }
+}
+/* caret itself emits light */
+.m-only .hero .tw-caret::after {
+    box-shadow:
+        0 0 8px 2px rgba(20, 200, 240, 0.9),
+        0 0 20px 4px rgba(20, 200, 240, 0.45),
+        0 0 36px 6px rgba(20, 200, 240, 0.2);
+}
+/* after full phrase is typed, keep a steady soft glow on all letters */
+.m-only .hero h1.tw-done .tw-ch.on {
+    animation: none;
+    text-shadow:
+        0 0 5px rgba(255, 255, 255, 0.7),
+        0 0 12px rgba(255, 255, 255, 0.35),
+        0 0 24px rgba(20, 200, 240, 0.28),
+        0 0 40px rgba(20, 200, 240, 0.12);
+}
+.m-only .hero h1.tw-done .accent .tw-ch.on {
+    text-shadow:
+        0 0 5px rgba(255, 255, 255, 0.8),
+        0 0 12px rgba(20, 200, 240, 0.7),
+        0 0 24px rgba(20, 200, 240, 0.4),
+        0 0 40px rgba(20, 200, 240, 0.2);
 }
 @media (prefers-reduced-motion: reduce) {
-    .m-only .hero::after { animation: none; opacity: 0.9; }
-}
-/* slightly stronger on desktop where the banner is taller */
-@media (min-width: 701px) {
-    .m-only .hero::after {
-        top: -25%;
-        width: min(1100px, 120%);
-        height: 150%;
-        background:
-            radial-gradient(
-                ellipse 50% 48% at 50% 15%,
-                rgba(255, 255, 255, 0.26) 0%,
-                rgba(180, 230, 255, 0.14) 30%,
-                rgba(20, 200, 240, 0.07) 50%,
-                transparent 74%
-            ),
-            radial-gradient(
-                ellipse 26% 20% at 50% 50%,
-                rgba(255, 255, 255, 0.18) 0%,
-                rgba(20, 200, 240, 0.09) 42%,
-                transparent 72%
-            );
-    }
+    .m-only .hero h1 .tw-ch.on { animation: none; }
 }
 
 
