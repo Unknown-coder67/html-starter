@@ -357,7 +357,14 @@ body {
     /* Employee of the Quarter */
     .m-only .eoq-section { padding: 0; }
     .m-only .eoq-section .wrap { padding: 0 var(--d-gutter); }
-    .m-only .eoq { aspect-ratio: auto; height: clamp(200px, 13.8vw, 300px); border-radius: 24px; grid-template-columns: 55% 1fr; }
+    .m-only .eoq {
+      aspect-ratio: 1280 / 266;          /* exact ratio of your image */
+      height: auto;                      /* let aspect-ratio control the height */
+      max-height: 320px;                 /* optional safety limit */
+      border-radius: 24px;
+      grid-template-columns: 55% 1fr;
+      background: var(--m-eoq) left center / cover no-repeat #d1dff2;
+    }
 .m-only .eoq-text {
     padding: 0 40px 0 0;
     display: flex;
