@@ -72,7 +72,7 @@ body {
 
     .m-only {
         /* solid colour banner (same as desktop) – image removed */
-        --m-banner: #011e48;
+        --m-banner: #0d122b;
         --m-eoq:    url("/mobile-eoq-bg.jpg");
         --m-eoq-ratio:  1216 / 608;
         --m-safe-top:    env(safe-area-inset-top, 0px);
@@ -169,8 +169,69 @@ body {
     position: absolute;
     inset: 0;
     z-index: -2;
-    background: var(--m-banner);
+    background: var(--m-banner);   /* solid #0d122b */
 }
+
+/* ---- spotlight from above onto the hero text (mobile + desktop) ---- */
+.m-only .hero::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -30%;
+    transform: translateX(-50%);
+    width: min(920px, 140%);
+    height: 160%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        /* main soft spotlight cone */
+        radial-gradient(
+            ellipse 55% 50% at 50% 18%,
+            rgba(255, 255, 255, 0.22) 0%,
+            rgba(180, 230, 255, 0.12) 28%,
+            rgba(20, 200, 240, 0.06) 48%,
+            transparent 72%
+        ),
+        /* tighter brighter core on the text */
+        radial-gradient(
+            ellipse 28% 22% at 50% 48%,
+            rgba(255, 255, 255, 0.16) 0%,
+            rgba(20, 200, 240, 0.08) 40%,
+            transparent 70%
+        );
+    opacity: 0.95;
+    animation: spotlightPulse 4.5s ease-in-out infinite;
+}
+@keyframes spotlightPulse {
+    0%, 100% { opacity: 0.75; transform: translateX(-50%) scale(1); }
+    50%      { opacity: 1;    transform: translateX(-50%) scale(1.03); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .m-only .hero::after { animation: none; opacity: 0.9; }
+}
+/* slightly stronger on desktop where the banner is taller */
+@media (min-width: 701px) {
+    .m-only .hero::after {
+        top: -25%;
+        width: min(1100px, 120%);
+        height: 150%;
+        background:
+            radial-gradient(
+                ellipse 50% 48% at 50% 15%,
+                rgba(255, 255, 255, 0.26) 0%,
+                rgba(180, 230, 255, 0.14) 30%,
+                rgba(20, 200, 240, 0.07) 50%,
+                transparent 74%
+            ),
+            radial-gradient(
+                ellipse 26% 20% at 50% 50%,
+                rgba(255, 255, 255, 0.18) 0%,
+                rgba(20, 200, 240, 0.09) 42%,
+                transparent 72%
+            );
+    }
+}
+
 
     /* single-line tagline – Regular for “Caring with Every”, SemiBold for Heartbeat */
     .m-only .hero h1 {
@@ -296,7 +357,7 @@ body {
         --m-about-lift: 60px;
         --m-grad-top: #f3f7fc;
         --m-grad-bottom: #eef5fd;
-        --m-banner: #011e48;
+        --m-banner: #0d122b;
         --m-eoq: url("/desktop-eoq-bg.jpg");
     }
     .m-only .m-dim { opacity: 1; }
@@ -337,7 +398,7 @@ body {
 
 
     .m-only .hero::before {
-     background: #011e48;
+     background: #0d122b;
    }
 
     /* About (left) + What We Celebrate (right) */
@@ -438,7 +499,7 @@ body {
         --m-wave-h: 77.5vw;
         --m-about-lift: 8vw;
         --m-banner-flip: 1;
-        --m-banner: #011e48;   /* solid colour – no image */
+        --m-banner: #0d122b;   /* solid colour – no image */
     }
     .m-only .hero-d { display: flex; }   /* keep flex so text stays centred */
     .m-only .eoq-section { display: block; }
@@ -572,7 +633,6 @@ body {
 .m-only.hero-collapsed .about {
   margin-top: 4vw !important;
 }
-
 @media (max-width: 700px) {
   .m-only.hero-collapsed .about {
     margin-top: 6vw !important;
