@@ -11,8 +11,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 
-/* Goldplay SemiBold - installed / network-provided font.
-   To ship it with the site, add  url("/fonts/goldplay-semibold.woff2") format("woff2")  as a 3rd src. */
+/* Goldplay SemiBold */
 @font-face {
     font-family: "Goldplay SemiBold";
     src: local("Goldplay SemiBold"), local("Goldplay-SemiBold"),
@@ -22,8 +21,21 @@
     font-style: normal;
     font-display: swap;
 }
+
+/* Goldplay Regular – used for “Caring with Every” */
+@font-face {
+    font-family: "Goldplay Regular";
+    src: local("Goldplay Regular"), local("Goldplay-Regular"),
+         url("/fonts/goldplay-regular.woff2") format("woff2"),
+         url("/fonts/goldplay-regular.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
     --font: "Goldplay SemiBold", "Goldplay-SemiBold", sans-serif;
+    --font-regular: "Goldplay Regular", "Goldplay-Regular", sans-serif;
 }
 *, *::before, *::after, button, input, select, textarea {
     font-family: var(--font);
@@ -56,29 +68,26 @@ body {
     html, body { background: #eff6fe; }
 
     .m-only {
-        /* >>> YOUR images - change the paths here <<< */
-        --m-banner: url("/mobile-banner2.png");
+        /* solid colour banner (same as desktop) – image removed */
+        --m-banner: #0d122b;
         --m-eoq:    url("/mobile-eoq-bg.jpg");
-        --m-eoq-ratio:  1216 / 608;    /* width / height of mobile-eoq-bg.jpg */
+        --m-eoq-ratio:  1216 / 608;
         --m-safe-top:    env(safe-area-inset-top, 0px);
         --m-safe-bottom: env(safe-area-inset-bottom, 0px);
-        --m-header-h: calc(74px + var(--m-safe-top));   /* white header height */
-        --m-hero-h: 50vw;                                /* = banner image height (1280x640 is 2:1), so the image fills the box with no solid gap */
-        --m-wave-h: 77.5vw;                              /* size of the wave cut-out / glow drawing */
-        --m-wave-top: -23.5vw;                           /* its top edge relative to the banner top: puts the wave in the lower part of the image */
-        --m-about-lift: -9vw;                            /* >>> raise/lower the About block: more negative = higher, closer to the wave; 0 = right below the banner box <<< */
-        --m-grad-top: #ffffff;                           /* page colour right below the wave */
-        --m-grad-bottom: #eff6fe;                        /* page colour at the very bottom */
+        --m-header-h: calc(74px + var(--m-safe-top));
+        --m-hero-h: 50vw;
+        --m-wave-h: 77.5vw;
+        --m-wave-top: -23.5vw;
+        --m-about-lift: -9vw;
+        --m-grad-top: #ffffff;
+        --m-grad-bottom: #eff6fe;
 
-        /* wave cut + glow at the bottom of the banner (drawn here, not in the jpg).
-           viewBox is 620 tall so the glow has room under the wave and is no longer cut flat. */
         --m-wave-mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20620'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0%200H800V492C720%20526%20640%20548%20540%20546C400%20543%20220%20470%200%20484Z'%20fill='%23000'/%3E%3C/svg%3E");
         --m-wave-glow: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20620'%20preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20x2='1'%20y1='0'%20y2='0'%3E%3Cstop%20offset='0'%20stop-color='%23ffffff'%20stop-opacity='.35'/%3E%3Cstop%20offset='.4'%20stop-color='%23ffffff'/%3E%3Cstop%20offset='.75'%20stop-color='%23ffffff'/%3E%3Cstop%20offset='1'%20stop-color='%23ffffff'%20stop-opacity='.6'/%3E%3C/linearGradient%3E%3Cfilter%20id='b'%20x='-5%'%20y='-60%'%20width='110%'%20height='220%'%3E%3CfeGaussianBlur%20stdDeviation='9'/%3E%3C/filter%3E%3C/defs%3E%3Cpath%20d='M0%20484C220%20470%20400%20543%20540%20546C640%20548%20720%20526%20800%20492'%20fill='none'%20stroke='%23ffffff'%20stroke-width='20'%20opacity='.8'%20filter='url(%23b)'/%3E%3Cpath%20d='M0%20484C220%20470%20400%20543%20540%20546C640%20548%20720%20526%20800%20492'%20fill='none'%20stroke='url(%23g)'%20stroke-width='3.2'/%3E%3C/svg%3E");
 
         display: block;
         position: relative;
         min-height: 100vh;
-        /* flat colour down to the wave, then a slow gradient to almost white at the bottom */
         background:
             linear-gradient(180deg, var(--m-grad-top), var(--m-grad-bottom))
                 0 calc(var(--m-header-h) + var(--m-hero-h)) / 100% calc(100% - var(--m-header-h) - var(--m-hero-h)) no-repeat,
@@ -89,7 +98,6 @@ body {
         -webkit-font-smoothing: antialiased;
     }
     .m-only * { box-sizing: border-box; margin: 0; padding: 0; }
-    /* Goldplay SemiBold everywhere */
     .m-only, .m-only * { font-family: var(--font) !important; font-weight: 600; font-synthesis: none; }
     .m-only .hero h1 .accent {
         font-family: "Goldplay SemiBold", "Goldplay-SemiBold", sans-serif !important;
@@ -98,7 +106,6 @@ body {
     }
     .m-only a { text-decoration: none; color: inherit; }
 
-    /* solid strip at the very bottom edge: Safari tints its bottom toolbar from this */
     .m-only .m-edge { position: fixed; left: 0; right: 0; z-index: 60; pointer-events: none; }
     .m-only .m-edge.bottom { bottom: 0; height: env(safe-area-inset-bottom, 0px); background: #eff6fe; }
 
@@ -142,35 +149,45 @@ body {
     .m-only .m-menu-list svg.ic { width: 5.6vw; height: 5.6vw; stroke: #14c8f0; stroke-width: 1.8; }
     .m-only .m-menu-list svg.chev { width: 3vw; height: 3vw; margin-left: auto; stroke: #FFFFFF; stroke-width: 2.4; }
 
-    /* ---- hero: banner jpg (bottom aligned), bottom edge cut into a wave in code ---- */
+    /* ---- hero: solid colour (desktop style) on all sizes ---- */
    .m-only .hero {
        position: relative; flex: none; isolation: isolate;
        width: 100%;
        height: var(--m-hero-h);
-       padding: 9vw 8vw 0;
+       padding: 0;
        color: #fff;
-       text-align: left;
+       text-align: center;
+       display: flex;
+       align-items: center;
+       justify-content: center;
    }
 .m-only .hero::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -2;
-    background: var(--m-banner) center top / 100% auto no-repeat transparent;
+    background: var(--m-banner);   /* solid #0d122b */
 }
 
-/*
-.m-only .hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--m-wave-glow) left var(--m-wave-top) / 100% var(--m-wave-h) no-repeat;
-    pointer-events: none;
-}
-*/
-    .m-only .hero h1 { margin-left: 35vw; font-size: clamp(15.3px, 4.25vw, 28.9px); line-height: 1.17; letter-spacing: -.1px; text-align: left; color: #08245B; font-family: var(--font) !important; font-weight: 600 !important; white-space: nowrap; }
-    .m-only .hero h1 .accent { color: #14c8f0; white-space: nowrap; font-family: "Goldplay SemiBold", "Goldplay-SemiBold", sans-serif !important; font-weight: 600 !important; }
+    /* single-line tagline – Regular for “Caring with Every”, SemiBold for Heartbeat */
+    .m-only .hero h1 {
+        margin-left: 0;
+        font-size: clamp(15.3px, 4.25vw, 28.9px);
+        line-height: 1.17;
+        letter-spacing: -.1px;
+        text-align: center;
+        color: #FFFFFF;
+        font-family: var(--font-regular) !important;
+        font-weight: 400 !important;
+        white-space: nowrap;
+    }
+    .m-only .hero h1 .accent {
+        color: #14c8f0;
+        white-space: nowrap;
+        font-family: "Goldplay SemiBold", "Goldplay-SemiBold", sans-serif !important;
+        font-weight: 600 !important;
+    }
+    .m-only .hero h1 br { display: none; }   /* always single line */
     .m-only .ecg { display: inline-block; width: 1.5em; height: .7em; margin-left: .22em; vertical-align: -.05em; overflow: visible; }
     .m-only .hero .bar { width: 10vw; height: max(3px, 1vw); margin: 2.4vw 0 0; }
 
@@ -270,10 +287,10 @@ body {
 @media (min-width: 701px) {
     .m-only {
         --d-gutter: max(24px, calc((100vw - 1330px) / 2));
-        --m-hero-h: clamp(320px, 24vw, 480px);          /* shorter banner – adjust numbers as you like */
+        --m-hero-h: clamp(320px, 24vw, 480px);
         --m-wave-h: calc(var(--m-hero-h) * 1.55);
         --m-wave-top: calc(var(--m-hero-h) * -0.47);
-        --m-about-lift: 60px;                            /* ← stop pulling About up */
+        --m-about-lift: 60px;
         --m-grad-top: #f3f7fc;
         --m-grad-bottom: #eef5fd;
         --m-banner: #0d122b;
@@ -306,9 +323,11 @@ body {
     white-space: nowrap;
     font-size: clamp(24px, 2.6vw, 48px);
     color: #FFFFFF;
+    font-family: var(--font-regular) !important;
+    font-weight: 400 !important;
 }
 .m-only .hero h1 br {
-    display: none;                /* ← this is the important change */
+    display: none;
 }
    
 .m-only .hero .bar { width: 5vw; height: max(4px, .55vw); margin: 1.5vw 0 0; }
@@ -405,14 +424,13 @@ body {
 .m-only .hero-m, .m-only .hospital-section { display: none; }
 @media (max-width: 700px) {
     .m-only {
-        /* Restore original wave position (same as the old working version) */
         --m-wave-top: -26vw;
         --m-wave-h: 77.5vw;
         --m-about-lift: -9vw;
         --m-banner-flip: 1;
+        --m-banner: #0d122b;   /* solid colour – no image */
     }
-    /* Banner = Caring, center box = EOQ */
-    .m-only .hero-d { display: block; }
+    .m-only .hero-d { display: flex; }   /* keep flex so text stays centred */
     .m-only .eoq-section { display: block; }
     .m-only .hero-m, .m-only .hospital-section { display: none; }
 
@@ -500,10 +518,10 @@ body {
     .m-only .jiwar-right { min-height: 180px; width: 100%; }
 }
 
-/* Keep typewriter characters in Goldplay SemiBold */
+/* Keep typewriter characters in the correct fonts */
 .m-only .hero h1 .tw-ch {
-    font-family: var(--font) !important;
-    font-weight: 600 !important;
+    font-family: var(--font-regular) !important;
+    font-weight: 400 !important;
 }
 
 .m-only .hero h1 .accent .tw-ch {
@@ -606,7 +624,7 @@ body {
     <div class="m-top">
     <section class="hero hero-d">
         <div class="wrap">
-            <h1 class="tw" aria-label="Caring with Every Heartbeat">Caring with <br>Every <span class="accent">Heartbeat<svg class="ecg" viewBox="0 0 100 30" fill="none" stroke="#14c8f0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M0 15H30L38 6L47 26L57 1L66 28L73 15H100"/></svg></span></h1>
+            <h1 class="tw" aria-label="Caring with Every Heartbeat">Caring with Every <span class="accent">Heartbeat<svg class="ecg" viewBox="0 0 100 30" fill="none" stroke="#14c8f0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M0 15H30L38 6L47 26L57 1L66 28L73 15H100"/></svg></span></h1>
         </div>
     </section>
 
@@ -957,7 +975,7 @@ setTimeout(function () {
     // Custom slower smooth scroll
     const startY = window.pageYOffset;
     const distance = targetY - startY;
-    const duration = 1400; // ← slower (increase this number to make it even slower)
+    const duration = 1400;
     let startTime = null;
 
     function easeInOutCubic(t) {
@@ -978,11 +996,11 @@ setTimeout(function () {
     }
 
     requestAnimationFrame(animateScroll);
-  }, 700); // wait for most of the banner collapse
+  }, 700);
 
 }, prefersReduced ? 100 : 1700);
 
-        return; // ← important: no looping on mobile
+        return;
       }
 
       // Desktop (or secondary .tw elements): keep the original looping behaviour
