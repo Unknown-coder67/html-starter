@@ -72,13 +72,13 @@ body {
 
     .m-only {
         /* solid colour banner (same as desktop) – image removed */
-        --m-banner: #01132E;
+        --m-banner: #021A3D;
         --m-eoq:    url("/mobile-eoq-bg.jpg");
         --m-eoq-ratio:  1216 / 608;
         --m-safe-top:    env(safe-area-inset-top, 0px);
         --m-safe-bottom: env(safe-area-inset-bottom, 0px);
         --m-header-h: calc(74px + var(--m-safe-top));
-        --m-hero-h: 50vw;
+        --m-hero-h: 36vw;
         --m-wave-h: 77.5vw;
         --m-wave-top: -23.5vw;
         --m-about-lift: 8vw;
@@ -169,7 +169,7 @@ body {
     position: absolute;
     inset: 0;
     z-index: -2;
-    background: var(--m-banner);   /* solid #01132E */
+    background: var(--m-banner);
 }
 
 /* ---- spotlight from above onto the hero text (mobile + desktop) ---- */
@@ -322,7 +322,7 @@ body {
         align-items: center;
         justify-content: center;
         gap: 0.7em;
-        margin-top: 0.55em;
+        margin-top: 1.1em;
         font-family: var(--font-regular) !important;
         font-weight: 400 !important;
         font-size: clamp(6.1px, 1.7vw, 11.6px); /* ~40% of h1 (60% smaller) */
@@ -457,7 +457,7 @@ body {
         --m-about-lift: 60px;
         --m-grad-top: #f3f7fc;
         --m-grad-bottom: #eef5fd;
-        --m-banner: #01132E;
+        --m-banner: #021A3D;
         --m-eoq: url("/desktop-eoq-bg.jpg");
     }
     .m-only .m-dim { opacity: 1; }
@@ -510,7 +510,7 @@ body {
 
 
     .m-only .hero::before {
-     background: #01132E;
+     background: #021A3D;
    }
 
     /* About (left) + What We Celebrate (right) */
@@ -611,7 +611,7 @@ body {
         --m-wave-h: 77.5vw;
         --m-about-lift: 8vw;
         --m-banner-flip: 1;
-        --m-banner: #01132E;   /* solid colour – no image */
+        --m-banner: #021A3D;   /* solid colour – no image */
     }
     .m-only .hero-d { display: flex; }   /* keep flex so text stays centred */
     .m-only .eoq-section { display: block; }
