@@ -944,63 +944,19 @@ window.addEventListener("pageshow", function (e) {
       h1.classList.add("tw-done");
 
       if (isMainHero) {
-        // Wait only for ECG pulse to finish (1.5s)
+        // Wait for ECG pulse to finish, then collapse banner only.
+        // No auto-scroll — user is already at the top; collapse brings content up.
         var waitAfterPulse = prefersReduced ? 100 : 1500;
 
         setTimeout(function () {
           const mOnly = document.querySelector(".m-only");
           const hero = document.querySelector(".hero.hero-d");
-          const about = document.getElementById("m-about");
-          if (!about) return;
 
-          const html = document.documentElement;
-          const prevAnchor = html.style.overflowAnchor;
-          html.style.overflowAnchor = "none";
-
-          // Collapse banner — content moves up to the top on its own
           mOnly.classList.remove("m-intro-active");
           if (hero) {
             hero.classList.add("hero-hidden");
             mOnly.classList.add("hero-collapsed");
           }
-
-          // After collapse, only apply a tiny correction if About is not yet under the header
-          setTimeout(function () {
-            const headerH = document.querySelector(".m-header")?.offsetHeight || 74;
-            const aboutTop = about.getBoundingClientRect().top;
-            const delta = aboutTop - headerH - 12;
-            const startY = window.pageYOffset || html.scrollTop || 0;
-            const targetY = Math.max(0, Math.round(startY + delta));
-            const distance = targetY - startY;
-
-            // Already at the correct top position — stop here
-            if (Math.abs(distance) < 3) {
-              html.style.overflowAnchor = prevAnchor;
-              return;
-            }
-
-            const duration = 600;
-            let startTime = null;
-
-            function animateScroll(now) {
-              if (!startTime) startTime = now;
-              const t = Math.min((now - startTime) / duration, 1);
-              const y = Math.round(startY + distance * t);
-              html.scrollTop = y;
-              window.scrollTo(0, y);
-
-              if (t < 1) {
-                requestAnimationFrame(animateScroll);
-              } else {
-                html.scrollTop = targetY;
-                window.scrollTo(0, targetY);
-                html.style.overflowAnchor = prevAnchor;
-              }
-            }
-
-            requestAnimationFrame(animateScroll);
-          }, 900);
-
         }, waitAfterPulse);
 
         return;
