@@ -959,12 +959,12 @@ window.addEventListener("pageshow", function (e) {
             mOnly.classList.add("hero-collapsed");
           }
 
-          // Wait for collapse transition to finish, then measure final target and scroll at constant speed
+          // Wait for collapse to finish, measure once, then linear scroll to that fixed target
           setTimeout(function () {
             if (!about) return;
 
             const headerH = document.querySelector(".m-header")?.offsetHeight || 74;
-            let targetY = Math.round(about.getBoundingClientRect().top + window.pageYOffset - headerH - 12);
+            const targetY = Math.round(about.getBoundingClientRect().top + window.pageYOffset - headerH - 12);
             const startY = window.pageYOffset;
             const distance = targetY - startY;
 
@@ -975,34 +975,15 @@ window.addEventListener("pageshow", function (e) {
 
             const duration = 1200;
             let startTime = null;
-            let finished = false;
-
-            function lockFinal() {
-              // Re-measure after layout has fully settled, then snap hard
-              const h = document.querySelector(".m-header")?.offsetHeight || 74;
-              targetY = Math.round(about.getBoundingClientRect().top + window.pageYOffset - h - 12);
-              window.scrollTo(0, targetY);
-              // Extra snaps in case of residual reflow
-              requestAnimationFrame(function () {
-                window.scrollTo(0, targetY);
-                setTimeout(function () { window.scrollTo(0, targetY); }, 50);
-                setTimeout(function () { window.scrollTo(0, targetY); }, 150);
-              });
-            }
 
             function animateScroll(currentTime) {
-              if (finished) return;
               if (!startTime) startTime = currentTime;
-              const elapsed = currentTime - startTime;
-              const progress = Math.min(elapsed / duration, 1);
-
+              const progress = Math.min((currentTime - startTime) / duration, 1);
               window.scrollTo(0, Math.round(startY + distance * progress));
-
               if (progress < 1) {
                 requestAnimationFrame(animateScroll);
               } else {
-                finished = true;
-                lockFinal();
+                window.scrollTo(0, targetY);
               }
             }
 
