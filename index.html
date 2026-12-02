@@ -883,6 +883,7 @@ window.addEventListener("pageshow", function (e) {
 </script>
 <script>
 (function () {
+  // Force page to start at the very top (prevents occasional mid-page load)
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.scrollTo(0, 0);
   document.documentElement.scrollTop = 0;
@@ -943,6 +944,7 @@ window.addEventListener("pageshow", function (e) {
       h1.classList.add("tw-done");
 
       if (isMainHero) {
+        // Wait only for ECG pulse to finish (1.5s), no extra delay
         var waitAfterPulse = prefersReduced ? 100 : 1500;
 
         setTimeout(function () {
@@ -957,11 +959,12 @@ window.addEventListener("pageshow", function (e) {
             mOnly.classList.add("hero-collapsed");
           }
 
+          // Wait for collapse transition to finish, then measure final target and scroll at constant speed
           setTimeout(function () {
             if (!about) return;
 
             const headerH = document.querySelector(".m-header")?.offsetHeight || 74;
-            const targetY = Math.round(about.getBoundingClientRect().top + window.pageYOffset - headerH - 12);
+            let targetY = Math.round(about.getBoundingClientRect().top + window.pageYOffset - headerH - 12);
             const startY = window.pageYOffset;
             const distance = targetY - startY;
 
@@ -970,10 +973,25 @@ window.addEventListener("pageshow", function (e) {
               return;
             }
 
-            const duration = 1300;
+            const duration = 1200;
             let startTime = null;
+            let finished = false;
+
+            function lockFinal() {
+              // Re-measure after layout has fully settled, then snap hard
+              const h = document.querySelector(".m-header")?.offsetHeight || 74;
+              targetY = Math.round(about.getBoundingClientRect().top + window.pageYOffset - h - 12);
+              window.scrollTo(0, targetY);
+              // Extra snaps in case of residual reflow
+              requestAnimationFrame(function () {
+                window.scrollTo(0, targetY);
+                setTimeout(function () { window.scrollTo(0, targetY); }, 50);
+                setTimeout(function () { window.scrollTo(0, targetY); }, 150);
+              });
+            }
 
             function animateScroll(currentTime) {
+              if (finished) return;
               if (!startTime) startTime = currentTime;
               const elapsed = currentTime - startTime;
               const progress = Math.min(elapsed / duration, 1);
@@ -983,12 +1001,13 @@ window.addEventListener("pageshow", function (e) {
               if (progress < 1) {
                 requestAnimationFrame(animateScroll);
               } else {
-                window.scrollTo(0, targetY);
+                finished = true;
+                lockFinal();
               }
             }
 
             requestAnimationFrame(animateScroll);
-          }, 900);
+          }, 950);
 
         }, waitAfterPulse);
 
