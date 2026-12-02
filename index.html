@@ -78,7 +78,7 @@ body {
         --m-safe-top:    env(safe-area-inset-top, 0px);
         --m-safe-bottom: env(safe-area-inset-bottom, 0px);
         --m-header-h: calc(74px + var(--m-safe-top));
-        --m-hero-h: 50vw;
+        --m-hero-h: 25vw;
         --m-wave-h: 77.5vw;
         --m-wave-top: -23.5vw;
         --m-about-lift: 8vw;
@@ -171,122 +171,6 @@ body {
     z-index: -2;
     background: var(--m-banner);
 }
-
-/* ---- spotlight from above onto the hero text (mobile + desktop) ---- */
-.m-only .hero::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: -30%;
-    transform: translateX(-50%);
-    width: min(920px, 140%);
-    height: 160%;
-    z-index: -1;
-    pointer-events: none;
-    background:
-        radial-gradient(
-            ellipse 55% 50% at 50% 18%,
-            rgba(255, 255, 255, 0.22) 0%,
-            rgba(180, 230, 255, 0.12) 28%,
-            rgba(20, 200, 240, 0.06) 48%,
-            transparent 72%
-        ),
-        radial-gradient(
-            ellipse 28% 22% at 50% 48%,
-            rgba(255, 255, 255, 0.16) 0%,
-            rgba(20, 200, 240, 0.08) 40%,
-            transparent 70%
-        );
-    opacity: 0.95;
-    animation: spotlightPulse 4.5s ease-in-out infinite;
-}
-@keyframes spotlightPulse {
-    0%, 100% { opacity: 0.75; transform: translateX(-50%) scale(1); }
-    50%      { opacity: 1;    transform: translateX(-50%) scale(1.03); }
-}
-@media (prefers-reduced-motion: reduce) {
-    .m-only .hero::after { animation: none; opacity: 0.9; }
-}
-@media (min-width: 701px) {
-    .m-only .hero::after {
-        top: -25%;
-        width: min(1100px, 120%);
-        height: 150%;
-        background:
-            radial-gradient(
-                ellipse 50% 48% at 50% 15%,
-                rgba(255, 255, 255, 0.26) 0%,
-                rgba(180, 230, 255, 0.14) 30%,
-                rgba(20, 200, 240, 0.07) 50%,
-                transparent 74%
-            ),
-            radial-gradient(
-                ellipse 26% 20% at 50% 50%,
-                rgba(255, 255, 255, 0.18) 0%,
-                rgba(20, 200, 240, 0.09) 42%,
-                transparent 72%
-            );
-    }
-}
-
-
-/* ---- spotlight from above onto the hero text (mobile + desktop) ---- */
-.m-only .hero::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: -30%;
-    transform: translateX(-50%);
-    width: min(920px, 140%);
-    height: 160%;
-    z-index: -1;
-    pointer-events: none;
-    background:
-        radial-gradient(
-            ellipse 55% 50% at 50% 18%,
-            rgba(255, 255, 255, 0.22) 0%,
-            rgba(180, 230, 255, 0.12) 28%,
-            rgba(20, 200, 240, 0.06) 48%,
-            transparent 72%
-        ),
-        radial-gradient(
-            ellipse 28% 22% at 50% 48%,
-            rgba(255, 255, 255, 0.16) 0%,
-            rgba(20, 200, 240, 0.08) 40%,
-            transparent 70%
-        );
-    opacity: 0.95;
-    animation: spotlightPulse 4.5s ease-in-out infinite;
-}
-@keyframes spotlightPulse {
-    0%, 100% { opacity: 0.75; transform: translateX(-50%) scale(1); }
-    50%      { opacity: 1;    transform: translateX(-50%) scale(1.03); }
-}
-@media (prefers-reduced-motion: reduce) {
-    .m-only .hero::after { animation: none; opacity: 0.9; }
-}
-@media (min-width: 701px) {
-    .m-only .hero::after {
-        top: -25%;
-        width: min(1100px, 120%);
-        height: 150%;
-        background:
-            radial-gradient(
-                ellipse 50% 48% at 50% 15%,
-                rgba(255, 255, 255, 0.26) 0%,
-                rgba(180, 230, 255, 0.14) 30%,
-                rgba(20, 200, 240, 0.07) 50%,
-                transparent 74%
-            ),
-            radial-gradient(
-                ellipse 26% 20% at 50% 50%,
-                rgba(255, 255, 255, 0.18) 0%,
-                rgba(20, 200, 240, 0.09) 42%,
-                transparent 72%
-            );
-    }
-}
-
 
 /* single-line tagline – Regular for “Caring with Every”, SemiBold for Heartbeat */
     .m-only .hero h1 {
@@ -391,7 +275,7 @@ body {
         color: #fff; overflow: hidden;
         box-shadow: 0 10px 26px rgba(8, 36, 91, .25);
     }
-    .m-only .eoq-text { grid-column: 2; min-width: 0; padding: 0 5vw 0 0; }
+    .m-only .eoq-text { grid-column: 2; min-width: 0; padding: 0 5vw 0 3vw; }
     .m-only .eoq-text h2 { font-size: clamp(13px, 4.2vw, 26px); line-height: 1.12; }
     .m-only .eoq-text .bar { width: 5vw; height: max(2px, .7vw); margin: 1.8vw 0 1.6vw; }
     .m-only .eoq-text p { font-size: clamp(9px, 2.5vw, 14px); line-height: 1.32; color: #e3efff; margin-bottom: 2.6vw; }
@@ -451,7 +335,7 @@ body {
 @media (min-width: 701px) {
     .m-only {
         --d-gutter: max(24px, calc((100vw - 1330px) / 2));
-        --m-hero-h: clamp(320px, 24vw, 480px);
+        --m-hero-h: clamp(160px, 12vw, 240px);
         --m-wave-h: calc(var(--m-hero-h) * 1.55);
         --m-wave-top: calc(var(--m-hero-h) * -0.47);
         --m-about-lift: 60px;
@@ -546,6 +430,7 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    margin-left: -20px;   /* or -30px, etc. */
 }
 
 .m-only .eoq-header {
@@ -589,7 +474,7 @@ body {
     }
     .m-only .pride h2 { grid-column: 1; grid-row: 1; font-size: clamp(22px, 2.25vw, 44px); white-space: nowrap; }
     .m-only .pride .bar { grid-column: 1; grid-row: 2; width: 55px; height: 5px; margin: 12px 0 0; }
-    .m-only .pride p { grid-column: 2; grid-row: 1 / 3; max-width: none; margin: 0; padding-left: 48px; border-left: 1px solid rgba(8, 36, 91, .28); font-size: clamp(13px, .95vw, 17px); }
+    .m-only .pride p { grid-column: 2; grid-row: 1 / 3; max-width: none; margin: 0; padding-left: 48px; border-left: 1px solid rgba(8, 36, 91, .28); font-size: clamp(13px, 1.1vw, 20px); }
     .m-only .pride .btn-outline { grid-column: 3; grid-row: 1 / 3; justify-self: end; padding: 12px 36px; font-size: clamp(14px, 1vw, 18px); gap: 14px; border-width: 2px; }
 }
 
