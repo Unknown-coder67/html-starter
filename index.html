@@ -953,37 +953,33 @@ window.addEventListener("pageshow", function (e) {
           const about = document.getElementById("m-about");
           if (!about) return;
 
-          // Pre-compute final scroll target BEFORE collapse, so it never changes mid-scroll
-          const headerH = document.querySelector(".m-header")?.offsetHeight || 74;
-          const heroH = hero ? hero.offsetHeight : 0;
-          const aboutDocY = about.getBoundingClientRect().top + window.pageYOffset;
-          // After hero height goes to 0, about moves up by heroH
-          const targetY = Math.max(0, Math.round(aboutDocY - heroH - headerH - 12));
-
-          // Prevent browser scroll-anchoring from fighting us
           const html = document.documentElement;
           const prevAnchor = html.style.overflowAnchor;
           html.style.overflowAnchor = "none";
 
+          // Collapse banner — content moves up to the top on its own
           mOnly.classList.remove("m-intro-active");
           if (hero) {
             hero.classList.add("hero-hidden");
             mOnly.classList.add("hero-collapsed");
           }
 
-          // Start scroll after collapse has mostly finished
+          // After collapse, only apply a tiny correction if About is not yet under the header
           setTimeout(function () {
+            const headerH = document.querySelector(".m-header")?.offsetHeight || 74;
+            const aboutTop = about.getBoundingClientRect().top;
+            const delta = aboutTop - headerH - 12;
             const startY = window.pageYOffset || html.scrollTop || 0;
+            const targetY = Math.max(0, Math.round(startY + delta));
             const distance = targetY - startY;
 
-            if (Math.abs(distance) < 2) {
-              html.scrollTop = targetY;
-              window.scrollTo(0, targetY);
+            // Already at the correct top position — stop here
+            if (Math.abs(distance) < 3) {
               html.style.overflowAnchor = prevAnchor;
               return;
             }
 
-            const duration = 1100;
+            const duration = 600;
             let startTime = null;
 
             function animateScroll(now) {
