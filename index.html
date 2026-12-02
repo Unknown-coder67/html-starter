@@ -68,7 +68,7 @@ body {
     html, body { background: #eff6fe; }
 
     .m-only {
-        --m-banner: #001D45;
+        --m-banner: #002250;
         --m-eoq:    url("/mobile-eoq-bg.jpg");
         --m-eoq-ratio:  1216 / 608;
         --m-safe-top:    env(safe-area-inset-top, 0px);
@@ -123,25 +123,25 @@ body {
     .m-only .m-logo { width: 100px; height: 100px; object-fit: contain; display: block; }
 
     .m-only .m-menu-btn { width: 40px; height: 40px; border: none; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-    .m-only .m-menu-btn span { display: block; width: 24px; height: 2.5px; border-radius: 2px; background: #08245B; }
+    .m-only .m-menu-btn span { display: block; width: 24px; height: 3px; border-radius: 1.5px; background: #08245B; }
 
     .m-only .m-menu {
         position: fixed; z-index: 1100;
         top: calc(var(--m-safe-top) + 8px); right: 0; bottom: 0;
         width: 64vw;
-        background: rgba(0, 31, 77, 0.62);
-        backdrop-filter: blur(14px) saturate(1.2);
-        -webkit-backdrop-filter: blur(14px) saturate(1.2);
+        background: rgba(0, 31, 77, 0.82);
+        backdrop-filter: blur(10px) saturate(1.1);
+        -webkit-backdrop-filter: blur(10px) saturate(1.1);
         border-radius: 22px 0 0 22px;
-        border-left: 1px solid rgba(255, 255, 255, 0.1);
-        box-shadow: -8px 0 28px rgba(0, 20, 60, .28);
+        border-left: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: -8px 0 28px rgba(0, 20, 60, .32);
         transform: translateX(105%);
         visibility: hidden;
         transition: transform .4s cubic-bezier(.22, .8, .26, 1), visibility 0s linear .4s;
     }
     .m-only .m-menu.open { transform: translateX(0); visibility: visible; transition: transform .4s cubic-bezier(.22, .8, .26, 1), visibility 0s; }
     .m-only .m-menu .m-menu-btn { position: absolute; top: 9px; right: 5vw; }
-    .m-only .m-menu .m-menu-btn span { background: #FFFFFF; }
+    .m-only .m-menu .m-menu-btn span { background: #FFFFFF; height: 3px; border-radius: 1.5px; }
     .m-only .m-menu-list { list-style: none; position: absolute; left: 0; right: 0; top: 74px; padding: 0 6vw 0 5vw; }
     .m-only .m-menu-list li + li { border-top: 1px solid rgba(255, 255, 255, 0.14); }
     .m-only .m-menu-list a { display: flex; align-items: center; gap: 4.5vw; padding: 4.4vw 0; color: #FFFFFF; font-size: clamp(13px, 3.15vw, 20px); line-height: 1.2; }
@@ -180,7 +180,7 @@ body {
         white-space: nowrap;
     }
     .m-only .hero h1 .accent {
-        color: #FFFFFF;
+        color: #14c8f0;
         white-space: nowrap;
         font-family: "Goldplay SemiBold", "Goldplay-SemiBold", sans-serif !important;
         font-weight: 600 !important;
@@ -287,7 +287,7 @@ body {
         --m-about-lift: 60px;
         --m-grad-top: #f3f7fc;
         --m-grad-bottom: #eef5fd;
-        --m-banner: #001D45;
+        --m-banner: #002250;
         --m-eoq: url("/desktop-eoq-bg.jpg");
     }
     .m-only .m-dim { opacity: 1; }
@@ -325,7 +325,7 @@ body {
 .m-only .hero .bar { width: 5vw; height: max(4px, .55vw); margin: 1.5vw 0 0; }
 
     .m-only .hero::before {
-     background: #001D45;
+     background: #002250;
    }
 
     .m-only .m-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr); align-items: start; }
@@ -422,7 +422,7 @@ body {
         --m-wave-h: 77.5vw;
         --m-about-lift: 8vw;
         --m-banner-flip: 1;
-        --m-banner: #001D45;
+        --m-banner: #002250;
     }
     .m-only .hero-d { display: flex; }
     .m-only .eoq-section { display: block; }
@@ -883,7 +883,6 @@ window.addEventListener("pageshow", function (e) {
 </script>
 <script>
 (function () {
-  // Force page to start at the very top (prevents occasional mid-page load)
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.scrollTo(0, 0);
   document.documentElement.scrollTop = 0;
@@ -944,7 +943,6 @@ window.addEventListener("pageshow", function (e) {
       h1.classList.add("tw-done");
 
       if (isMainHero) {
-        // Wait only for ECG pulse to finish (1.5s), no extra delay
         var waitAfterPulse = prefersReduced ? 100 : 1500;
 
         setTimeout(function () {
@@ -959,31 +957,28 @@ window.addEventListener("pageshow", function (e) {
             mOnly.classList.add("hero-collapsed");
           }
 
-          // Wait for collapse transition to finish, then measure final target and scroll smoothly
           setTimeout(function () {
             if (!about) return;
 
             const headerH = document.querySelector(".m-header")?.offsetHeight || 74;
-            const targetY = about.getBoundingClientRect().top + window.pageYOffset - headerH - 12;
+            const targetY = Math.round(about.getBoundingClientRect().top + window.pageYOffset - headerH - 12);
             const startY = window.pageYOffset;
             const distance = targetY - startY;
 
-            if (Math.abs(distance) < 2) return;
-
-            const duration = 1100;
-            let startTime = null;
-
-            function easeOutCubic(t) {
-              return 1 - Math.pow(1 - t, 3);
+            if (Math.abs(distance) < 2) {
+              window.scrollTo(0, targetY);
+              return;
             }
+
+            const duration = 1300;
+            let startTime = null;
 
             function animateScroll(currentTime) {
               if (!startTime) startTime = currentTime;
               const elapsed = currentTime - startTime;
               const progress = Math.min(elapsed / duration, 1);
-              const eased = easeOutCubic(progress);
 
-              window.scrollTo(0, startY + distance * eased);
+              window.scrollTo(0, Math.round(startY + distance * progress));
 
               if (progress < 1) {
                 requestAnimationFrame(animateScroll);
@@ -1016,8 +1011,7 @@ window.addEventListener("pageshow", function (e) {
       c.classList.add("on");
       c.parentNode.insertBefore(caret, c.nextSibling);
       if (i >= chars.length) return finish();
-      // Slower typing (~5.5s total instead of ~4s)
-      setTimeout(step, 78 + Math.random() * 95);
+      setTimeout(step, 55 + Math.random() * 70);
     }
 
     if (prefersReduced) {
