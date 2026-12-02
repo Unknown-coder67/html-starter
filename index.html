@@ -944,51 +944,66 @@ window.addEventListener("pageshow", function (e) {
       h1.classList.add("tw-done");
 
       if (isMainHero) {
-        // Wait only for ECG pulse to finish (1.5s), no extra delay
+        // Wait only for ECG pulse to finish (1.5s)
         var waitAfterPulse = prefersReduced ? 100 : 1500;
 
         setTimeout(function () {
           const mOnly = document.querySelector(".m-only");
           const hero = document.querySelector(".hero.hero-d");
           const about = document.getElementById("m-about");
+          if (!about) return;
+
+          // Pre-compute final scroll target BEFORE collapse, so it never changes mid-scroll
+          const headerH = document.querySelector(".m-header")?.offsetHeight || 74;
+          const heroH = hero ? hero.offsetHeight : 0;
+          const aboutDocY = about.getBoundingClientRect().top + window.pageYOffset;
+          // After hero height goes to 0, about moves up by heroH
+          const targetY = Math.max(0, Math.round(aboutDocY - heroH - headerH - 12));
+
+          // Prevent browser scroll-anchoring from fighting us
+          const html = document.documentElement;
+          const prevAnchor = html.style.overflowAnchor;
+          html.style.overflowAnchor = "none";
 
           mOnly.classList.remove("m-intro-active");
-
           if (hero) {
             hero.classList.add("hero-hidden");
             mOnly.classList.add("hero-collapsed");
           }
 
-          // Wait for collapse to finish, measure once, then linear scroll to that fixed target
+          // Start scroll after collapse has mostly finished
           setTimeout(function () {
-            if (!about) return;
-
-            const headerH = document.querySelector(".m-header")?.offsetHeight || 74;
-            const targetY = Math.round(about.getBoundingClientRect().top + window.pageYOffset - headerH - 12);
-            const startY = window.pageYOffset;
+            const startY = window.pageYOffset || html.scrollTop || 0;
             const distance = targetY - startY;
 
             if (Math.abs(distance) < 2) {
+              html.scrollTop = targetY;
               window.scrollTo(0, targetY);
+              html.style.overflowAnchor = prevAnchor;
               return;
             }
 
-            const duration = 1200;
+            const duration = 1100;
             let startTime = null;
 
-            function animateScroll(currentTime) {
-              if (!startTime) startTime = currentTime;
-              const progress = Math.min((currentTime - startTime) / duration, 1);
-              window.scrollTo(0, Math.round(startY + distance * progress));
-              if (progress < 1) {
+            function animateScroll(now) {
+              if (!startTime) startTime = now;
+              const t = Math.min((now - startTime) / duration, 1);
+              const y = Math.round(startY + distance * t);
+              html.scrollTop = y;
+              window.scrollTo(0, y);
+
+              if (t < 1) {
                 requestAnimationFrame(animateScroll);
               } else {
+                html.scrollTop = targetY;
                 window.scrollTo(0, targetY);
+                html.style.overflowAnchor = prevAnchor;
               }
             }
 
             requestAnimationFrame(animateScroll);
-          }, 950);
+          }, 900);
 
         }, waitAfterPulse);
 
