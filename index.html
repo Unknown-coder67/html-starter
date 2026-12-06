@@ -68,7 +68,7 @@ body {
     html, body { background: #eff6fe; }
 
     .m-only {
-        --m-banner: #011C47;
+        --m-banner: #001538;
         --m-eoq:    url("/mobile-eoq-bg.jpg");
         --m-eoq-ratio:  1216 / 608;
         --m-safe-top:    env(safe-area-inset-top, 0px);
@@ -125,20 +125,20 @@ body {
     .m-only .m-menu-btn { width: 40px; height: 40px; border: none; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     .m-only .m-menu-btn span { display: block; width: 24px; height: 3px; border-radius: 1.5px; background: #08245B; }
 
-    .m-only .m-menu {
-        position: fixed; z-index: 1100;
-        top: calc(var(--m-safe-top) + 8px); right: 0; bottom: 0;
-        width: 64vw;
-        background: rgba(0, 31, 77, 0.82);
-        backdrop-filter: blur(10px) saturate(1.1);
-        -webkit-backdrop-filter: blur(10px) saturate(1.1);
-        border-radius: 22px 0 0 22px;
-        border-left: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow: -8px 0 28px rgba(0, 20, 60, .32);
-        transform: translateX(105%);
-        visibility: hidden;
-        transition: transform .4s cubic-bezier(.22, .8, .26, 1), visibility 0s linear .4s;
-    }
+.m-only .m-menu {
+    position: fixed; z-index: 1100;
+    top: calc(var(--m-safe-top) + 8px); right: 0; bottom: 0;
+    width: 64vw;
+    background: #001F4D;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-radius: 22px 0 0 22px;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: -8px 0 28px rgba(0, 20, 60, .32);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform .4s cubic-bezier(.22, .8, .26, 1), visibility 0s linear .4s;
+}
     .m-only .m-menu.open { transform: translateX(0); visibility: visible; transition: transform .4s cubic-bezier(.22, .8, .26, 1), visibility 0s; }
     .m-only .m-menu .m-menu-btn { position: absolute; top: 9px; right: 5vw; }
     .m-only .m-menu .m-menu-btn span { background: #FFFFFF; height: 3px; border-radius: 1.5px; }
@@ -285,7 +285,7 @@ body {
         --m-about-lift: 60px;
         --m-grad-top: #f3f7fc;
         --m-grad-bottom: #eef5fd;
-        --m-banner: #011C47;
+        --m-banner: #001538;
         --m-eoq: url("/desktop-eoq-bg.jpg");
     }
     .m-only .m-dim { opacity: 1; }
@@ -323,7 +323,7 @@ body {
 .m-only .hero .bar { width: 5vw; height: max(4px, .55vw); margin: 1.5vw 0 0; }
 
     .m-only .hero::before {
-     background: #011C47;
+     background: #001538;
    }
 
     .m-only .m-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr); align-items: start; }
@@ -421,7 +421,7 @@ body {
         --m-wave-h: 77.5vw;
         --m-about-lift: 8vw;
         --m-banner-flip: 1;
-        --m-banner: #011C47;
+        --m-banner: #001538;
     }
     .m-only .hero-d { display: flex; }
     .m-only .eoq-section { display: block; }
