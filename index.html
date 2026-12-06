@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>document.documentElement.className += " js";</script>
+<script>document.documentElement.className += " js intro-active";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(max-width: 700px)">
 <meta name="robots" content="noindex, nofollow">
@@ -518,19 +518,31 @@ body {
     font-weight: 600 !important;
 }
 
-.m-only.m-intro-active .about,
-.m-only.m-intro-active .values,
-.m-only.m-intro-active .eoq-section,
-.m-only.m-intro-active .pride,
-.m-only.m-intro-active footer {
+/* Immediate dim while intro is active (applied from <head>) */
+html.intro-active .m-only .about,
+html.intro-active .m-only .values,
+html.intro-active .m-only .eoq-section,
+html.intro-active .m-only .pride,
+html.intro-active .m-only .hospital-section,
+html.intro-active .m-only footer {
   opacity: 0.12;
   pointer-events: none;
-  transition: opacity 0.7s ease;
+  /* No transition on the way in – we want it instantly dimmed */
 }
 
-.m-only.m-intro-active .m-header,
-.m-only.m-intro-active .hero {
+html.intro-active .m-only .m-header,
+html.intro-active .m-only .hero {
   opacity: 1;
+}
+
+/* Smooth transition only when the intro ends */
+.m-only .about,
+.m-only .values,
+.m-only .eoq-section,
+.m-only .pride,
+.m-only .hospital-section,
+.m-only footer {
+  transition: opacity 0.7s ease;
 }
 
 .m-only .hero.hero-hidden {
@@ -890,8 +902,6 @@ window.addEventListener("pageshow", function (e) {
 
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  document.querySelector(".m-only")?.classList.add("m-intro-active");
-
   function whenVisible(el, cb) {
     var dim = el.closest ? el.closest(".m-dim") : null;
     if (dim) {
@@ -951,13 +961,14 @@ window.addEventListener("pageshow", function (e) {
           const mOnly = document.querySelector(".m-only");
           const hero = document.querySelector(".hero.hero-d");
 
-          mOnly.classList.remove("m-intro-active");
+          // Remove the early intro class so the dim lifts
+          document.documentElement.classList.remove("intro-active");
+
           if (hero) {
             hero.classList.add("hero-hidden");
             mOnly.classList.add("hero-collapsed");
           }
         }, waitAfterPulse);
-
         return;
       }
 
