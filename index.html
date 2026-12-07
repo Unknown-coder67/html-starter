@@ -383,18 +383,20 @@ body {
     .m-only .value-title-desktop {
         display: flex;
         flex-direction: column;
-        align-items: center;
+        align-items: flex-start; /* left-align so underline sits under "What" */
         justify-content: center;
         gap: 10px;
+        padding-left: 18px;
+        padding-right: 12px;
     }
     .m-only .value-title-desktop .values-title {
         display: block;
         margin: 0;
-        font-size: clamp(15px, 1.15vw, 20px);
+        font-size: clamp(22px, 1.75vw, 32px); /* same as About Jiwar */
         font-weight: 600;
         line-height: 1.2;
         color: #08245B;
-        text-align: center;
+        text-align: left;
         white-space: nowrap;
     }
     .m-only .value-title-desktop .values-title::before,
@@ -406,6 +408,12 @@ body {
         border-radius: 2px;
         background: #14c8f0;
         box-shadow: 0 0 8px rgba(20, 200, 240, .55);
+        margin: 0; /* sits at the left under "What" */
+    }
+    /* Slightly stronger divider between title box and Care */
+    .m-only .value-title-desktop + .value::before {
+        width: 1.5px;
+        background: linear-gradient(180deg, transparent, rgba(8, 36, 91, .42), transparent);
     }
     .m-only .values-card {
         display: grid;
@@ -509,7 +517,7 @@ body {
         padding: 14px 4px 16px;
     }
     .m-only .value-title-desktop .values-title {
-        font-size: clamp(12px, 1.4vw, 16px);
+        font-size: clamp(18px, 1.75vw, 26px); /* keep in line with About Jiwar */
         white-space: normal;
     }
     .m-only .pride .wrap { grid-template-columns: 1fr; row-gap: 14px; }
@@ -754,7 +762,7 @@ html.intro-active .m-only .hero {
 
     <section class="about" id="m-about">
         <div class="wrap">
-            <h2>About</h2>
+            <h2>About Jiwar</h2>
             <span class="bar"></span>
             <p>We believe that care begins with people. Inspired by the spirit of this place, where countless journeys meet, this space honors the people behind the care, a place to recognize their efforts and celebrate the difference they make every day.</p>
         </div>
