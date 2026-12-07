@@ -2397,30 +2397,30 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const departmentCodes = {
-   "RECEPTION4": "Reception",
-   "DUTY4": "Duty Manager",
-   "ENCODER4": "Encoder",
-   /*"Quality4": "Quality",*/
-   "DRIVERS4": "Drivers",
-   "RCM4": "Revenue Cycle Management",
-   "RT4": "Respiratory Therapy",
+   "EDP4": "ED Physicians",
+   "EDN4": "ED Nursing",
+   "ICUP4": "CCU - ICU Physicians",
+   "ICUN4": "CCU - ICU Nursing",
+   "CATHP4": "Cath Lab Physicians",
+   "CATHT4": "Cath Lab Technicians",
    "RAD4": "Radiology",
    "LAB4": "Laboratory",
-   "ICUN4": "CCU - ICU Nursing",
-   "CATHT4": "Cath Lab Technicians",
-   "SECURITY4": "Security",
-/* "INFORMATION4": "Information Technology",
-   "SUPPLY4": "Supply Chain",
-   "HUMAN4": "Human Resources",                        */
-   "EDN4": "ED Nursing",
-/* "FINANCE4": "Finance",                              */
-   "EDP4": "ED Physicians",
-   "CATHP4": "Cath Lab Physicians",
-   "ICUP4": "CCU - ICU Physicians",
+   "RT4": "Respiratory Therapy",
    "PHAR4": "Pharmacy",
-/* "ANESTHESIA4": "Anesthesia",                        */
+   "RCM4": "Revenue Cycle Management",
+   "ENCODER4": "Encoder",
+   "RECEPTION4": "Reception",
+   "DUTY4": "Duty Manager",
+   "SECURITY4": "Security",
+   "DRIVERS4": "Drivers",
    "NAS4": "Nascom",
-/* "CLINICAL4": "Clinical Nutrition",
+/* "Quality4": "Quality",
+   "INFORMATION4": "Information Technology",
+   "SUPPLY4": "Supply Chain",
+   "HUMAN4": "Human Resources",
+   "FINANCE4": "Finance",
+   "ANESTHESIA4": "Anesthesia",
+   "CLINICAL4": "Clinical Nutrition",
    "PHYSIOTHERAPY4": "Physiotherapy",
    "NURSING4": "Nursing Leadership & Education",
    "SOCIAL4": "Social Services"                        */
@@ -3488,7 +3488,7 @@ function getUniqueDepartments() {
             list.push({ code, name });
         }
     }
-    return list.sort((a, b) => a.name.localeCompare(b.name));
+    return list; // preserve order defined in departmentCodes
 }
 
 function renderDepartments(filter = "") {
