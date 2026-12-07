@@ -966,19 +966,30 @@ Who made things a little better</p>
   if (!menu) return;
   var toggles = document.querySelectorAll("[data-m-menu-toggle]");
   var header = document.querySelector(".m-header");
+  var theme = document.querySelector('meta[name="theme-color"]');
+
   function setOpen(open) {
     menu.classList.toggle("open", open);
-    for (var i = 0; i < toggles.length; i++) toggles[i].setAttribute("aria-expanded", open ? "true" : "false");
+    for (var i = 0; i < toggles.length; i++) {
+      toggles[i].setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    // Keep Safari bottom bar from turning dark blue when menu opens
+    if (theme) theme.setAttribute("content", "#ffffff");
   }
+
   for (var i = 0; i < toggles.length; i++) {
-    toggles[i].addEventListener("click", function () { setOpen(!menu.classList.contains("open")); });
+    toggles[i].addEventListener("click", function () {
+      setOpen(!menu.classList.contains("open"));
+    });
   }
   document.addEventListener("click", function (e) {
     if (!menu.classList.contains("open")) return;
     if (menu.contains(e.target) || (header && header.contains(e.target))) return;
     setOpen(false);
   });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") setOpen(false);
+  });
 })();
 
 (function () {
