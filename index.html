@@ -206,8 +206,7 @@ body {
     .m-only .values .wrap { width: 100%; padding: 0 5.5vw; }
     .m-only .values-title { display: flex; align-items: center; justify-content: center; gap: 3vw; margin-bottom: 3vw; font-size: clamp(8px, 2.5vw, 15px); line-height: 1.15; color: #08245B; text-align: center; }
     .m-only .values-title::before, .m-only .values-title::after { content: ""; flex: none; width: 12vw; height: 1.5px; background: #08245B; }
-    .m-only .value-title-desktop { display: none; }
-    .m-only .values-title-bar { display: none; }
+    .m-only .value-lead { display: none !important; }
     .m-only .values-card {
         display: grid; grid-template-columns: repeat(4, 1fr);
         background: linear-gradient(180deg, #ebf4fd, #e5f1fd);
@@ -278,6 +277,7 @@ body {
 .tw-caret::after { content: ""; position: absolute; left: 1px; top: 0; width: .06em; height: 100%; background: #14c8f0; animation: twBlink 1s steps(1) infinite; }
 @keyframes twBlink { 50% { opacity: 0; } }
 
+/* ========== LAPTOP / SMALL DESKTOP (701px–1100px): original stable layout ========== */
 @media (min-width: 701px) {
     .m-only {
         --d-gutter: max(24px, calc((100vw - 1330px) / 2));
@@ -328,109 +328,22 @@ body {
      background: #001538;
    }
 
-    .m-only .m-top { display: flex; flex-direction: column; align-items: stretch; }
-    .m-only .hero { width: 100%; }
+    .m-only .m-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr); align-items: start; }
+    .m-only .hero { grid-column: 1 / -1; }
+    .m-only .about { grid-column: 1; padding: 0 0 28px var(--d-gutter); }
+    .m-only .about .wrap { padding: 0 40px 0 55px; }
+    .m-only .about h2 { font-size: clamp(22px, 1.75vw, 32px); }
+    .m-only .about .bar { width: 55px; height: 5px; margin: 14px 0 18px; }
+    .m-only .about p { font-size: clamp(14px, .95vw, 18px); max-width: 550px; }
 
-    /* About — full width, title left / text right */
-    .m-only .about {
-        width: 100%;
-        margin-top: var(--m-about-lift);
-        padding: 28px 0 20px;
-    }
-    .m-only .about .wrap {
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
-        column-gap: 48px;
-        align-items: center;
-        padding: 0 calc(var(--d-gutter) + 40px) 0 calc(var(--d-gutter) + 120px); /* slightly more left inset so About sits a bit right of Values */
-    }
-    .m-only .about h2 {
-        grid-column: 1;
-        grid-row: 1;
-        font-size: clamp(22px, 1.75vw, 32px);
-        white-space: nowrap;
-        margin: 0;
-    }
-    .m-only .about .bar {
-        grid-column: 1;
-        grid-row: 2;
-        width: 55px;
-        height: 5px;
-        margin: 12px 0 0;
-    }
-    .m-only .about p {
-        grid-column: 2;
-        grid-row: 1 / 3;
-        max-width: none;
-        margin: 0;
-        padding-left: 48px;
-        border-left: 1px solid rgba(8, 36, 91, .28);
-        font-size: clamp(14px, .95vw, 18px);
-        line-height: 1.55;
-    }
-
-    /* Values — full width, 5 equal boxes in one card */
-    .m-only .values {
-        width: 100%;
-        margin-top: 0;
-        padding: 12px 0 36px;
-    }
-    .m-only .values .wrap {
-        padding: 0 var(--d-gutter);
-        border-left: none;
-    }
-    .m-only .values-title-mobile { display: none; }
-    .m-only .value-title-desktop {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start; /* left-align so underline sits under "What" */
-        justify-content: center;
-        gap: 10px;
-        padding-left: 18px;
-        padding-right: 12px;
-    }
-    .m-only .value-title-desktop .values-title {
-        display: block;
-        margin: 0;
-        font-size: clamp(22px, 1.75vw, 32px); /* same as About Jiwar */
-        font-weight: 600;
-        line-height: 1.2;
-        color: #08245B;
-        text-align: left;
-        white-space: nowrap;
-    }
-    .m-only .value-title-desktop .values-title::before,
-    .m-only .value-title-desktop .values-title::after { display: none; }
-    .m-only .values-title-bar {
-        display: block;
-        width: 42px;
-        height: 3px;
-        border-radius: 2px;
-        background: #14c8f0;
-        box-shadow: 0 0 8px rgba(20, 200, 240, .55);
-        margin: 0; /* sits at the left under "What" */
-    }
-    /* Slightly stronger divider between title box and Care */
-    .m-only .value-title-desktop + .value::before {
-        width: 1.5px;
-        background: linear-gradient(180deg, transparent, rgba(8, 36, 91, .42), transparent);
-    }
-    .m-only .values-card {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        border-radius: 18px;
-        padding: 18px 8px 20px;
-        background: linear-gradient(180deg, #ebf4fd, #e5f1fd);
-        box-shadow: 0 9px 12px -8px rgba(20, 70, 140, .38);
-    }
-    .m-only .value {
-        gap: 8px;
-        font-size: clamp(13px, .95vw, 17px);
-    }
-    .m-only .value svg {
-        width: clamp(36px, 3.1vw, 56px);
-        height: clamp(36px, 3.1vw, 56px);
-    }
+    .m-only .values { grid-column: 2; padding: 0 var(--d-gutter) 28px 0; margin-top: var(--m-about-lift); }
+    .m-only .values .wrap { padding: 4px 18px 0 44px; border-left: 1px solid rgba(8, 36, 91, .28); }
+    .m-only .values-title { font-size: clamp(16px, 1.25vw, 22px); gap: 40px; margin-bottom: 14px; }
+    .m-only .values-title::before, .m-only .values-title::after { width: clamp(40px, 3.75vw, 72px); }
+    .m-only .value-lead { display: none !important; }
+    .m-only .values-card { border-radius: 18px; padding: 14px 0 16px; grid-template-columns: repeat(4, 1fr); }
+    .m-only .value { gap: 8px; font-size: clamp(13px, .95vw, 17px); }
+    .m-only .value svg { width: clamp(36px, 3.1vw, 56px); height: clamp(36px, 3.1vw, 56px); }
 
     .m-only .eoq-section { padding: 40px 0 0; }
     .m-only .eoq-section .wrap { padding: 0 var(--d-gutter); }
@@ -482,7 +395,6 @@ body {
     font-size: clamp(14px, 1vw, 18px);
     gap: 10px;
     flex-shrink: 0;
-    margin-right: 24px; /* nudge button slightly to the left */
 }
 
     .m-only .pride { padding: 70px 0 80px; }
@@ -497,32 +409,121 @@ body {
 }
 
 @media (min-width: 701px) and (max-width: 1000px) {
-    .m-only .about .wrap {
-        grid-template-columns: 1fr;
-        row-gap: 10px;
-        padding: 0 var(--d-gutter);
-    }
-    .m-only .about h2,
-    .m-only .about .bar,
-    .m-only .about p {
-        grid-column: 1;
-        grid-row: auto;
-    }
-    .m-only .about p {
-        border-left: none;
-        padding-left: 0;
-    }
-    .m-only .values-card {
-        grid-template-columns: repeat(5, 1fr);
-        padding: 14px 4px 16px;
-    }
-    .m-only .value-title-desktop .values-title {
-        font-size: clamp(18px, 1.75vw, 26px); /* keep in line with About Jiwar */
-        white-space: normal;
-    }
+    .m-only .m-top { grid-template-columns: 1fr; }
+    .m-only .about, .m-only .values { grid-column: 1; padding: 0 var(--d-gutter) 20px; }
+    .m-only .values .wrap { border-left: none; padding: 0; }
     .m-only .pride .wrap { grid-template-columns: 1fr; row-gap: 14px; }
     .m-only .pride h2, .m-only .pride .bar, .m-only .pride p, .m-only .pride .btn-outline { grid-column: 1; grid-row: auto; justify-self: start; }
     .m-only .pride p { border-left: none; padding-left: 0; }
+}
+
+/* ========== LARGE DESKTOP ONLY (1101px+): new full-width layout ========== */
+@media (min-width: 1101px) {
+    .m-only .m-top {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .m-only .hero { width: 100%; grid-column: auto; }
+
+    /* About — full width, title left / text right */
+    .m-only .about {
+        grid-column: auto;
+        width: 100%;
+        margin-top: var(--m-about-lift);
+        padding: 28px 0 20px;
+    }
+    .m-only .about .wrap {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: 48px;
+        align-items: center;
+        padding: 0 calc(var(--d-gutter) + 40px) 0 calc(var(--d-gutter) + 100px);
+    }
+    .m-only .about h2 {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: clamp(22px, 1.75vw, 32px);
+        white-space: nowrap;
+        margin: 0;
+    }
+    .m-only .about .bar {
+        grid-column: 1;
+        grid-row: 2;
+        width: 55px;
+        height: 5px;
+        margin: 12px 0 0;
+    }
+    .m-only .about p {
+        grid-column: 2;
+        grid-row: 1 / 3;
+        max-width: none;
+        margin: 0;
+        padding-left: 48px;
+        border-left: 1px solid rgba(8, 36, 91, .28);
+        font-size: clamp(14px, .95vw, 18px);
+        line-height: 1.55;
+    }
+
+    /* Values — compact 5-box card (~40% width) */
+    .m-only .values {
+        grid-column: auto;
+        width: 100%;
+        margin-top: 0;
+        padding: 8px 0 36px;
+    }
+    .m-only .values .wrap {
+        padding: 0 var(--d-gutter);
+        border-left: none;
+        display: flex;
+        justify-content: flex-start;
+    }
+    .m-only .values-title { display: none !important; }
+    .m-only .value-lead {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        text-align: center;
+        padding: 0 10px;
+    }
+    .m-only .value-lead .values-lead-title {
+        font-size: clamp(13px, 1vw, 17px);
+        font-weight: 600;
+        line-height: 1.2;
+        color: #08245B;
+        white-space: nowrap;
+    }
+    /* Slightly stronger divider after title box */
+    .m-only .value-lead + .value::before {
+        width: 1.5px;
+        background: linear-gradient(180deg, transparent, rgba(8, 36, 91, .42), transparent);
+    }
+    .m-only .values-card {
+        display: grid;
+        grid-template-columns: repeat(5, auto);
+        width: max-content;
+        max-width: 40%;
+        border-radius: 16px;
+        padding: 14px 6px 16px;
+        background: linear-gradient(180deg, #ebf4fd, #e5f1fd);
+        box-shadow: 0 9px 12px -8px rgba(20, 70, 140, .38);
+        gap: 0;
+    }
+    .m-only .value {
+        gap: 6px;
+        font-size: clamp(12px, .85vw, 15px);
+        padding: 0 14px;
+    }
+    .m-only .value svg {
+        width: clamp(28px, 2.2vw, 40px);
+        height: clamp(28px, 2.2vw, 40px);
+    }
+
+    .m-only .eoq-text .btn {
+        margin-right: 24px;
+    }
 }
 
 .m-only .hero-m, .m-only .hospital-section { display: none; }
@@ -540,7 +541,8 @@ body {
 
     .m-only .values { padding: 4.5vw 0 5.4vw; }
     .m-only .values-title { margin-bottom: 3vw; }
-    .m-only .values-card { gap: 2vw; background: none; box-shadow: none; border-radius: 0; padding: 0 2vw; }
+    .m-only .value-lead { display: none !important; }
+    .m-only .values-card { gap: 2vw; background: none; box-shadow: none; border-radius: 0; padding: 0 2vw; grid-template-columns: repeat(4, 1fr); }
     .m-only .value { background: none; border-radius: 0; box-shadow: none; padding: 2vw 0 1.8vw; }
     .m-only .value + .value::before { display: none; }
 
@@ -762,7 +764,7 @@ html.intro-active .m-only .hero {
 
     <section class="about" id="m-about">
         <div class="wrap">
-            <h2>About Jiwar</h2>
+            <h2>About</h2>
             <span class="bar"></span>
             <p>We believe that care begins with people. Inspired by the spirit of this place, where countless journeys meet, this space honors the people behind the care, a place to recognize their efforts and celebrate the difference they make every day.</p>
         </div>
@@ -770,11 +772,10 @@ html.intro-active .m-only .hero {
 
     <section class="values" id="m-values">
         <div class="wrap">
-            <h2 class="values-title values-title-mobile">What We Celebrate</h2>
+            <h2 class="values-title">What We Celebrate</h2>
             <div class="values-card">
-                <div class="value value-title-desktop">
-                    <h2 class="values-title">What We Celebrate</h2>
-                    <span class="values-title-bar"></span>
+                <div class="value value-lead">
+                    <span class="values-lead-title">What We Celebrate</span>
                 </div>
                 <div class="value">
                     <svg viewBox="0 0 64 64" aria-hidden="true">
