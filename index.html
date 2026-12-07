@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <script>document.documentElement.className += " js intro-active";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff" media="(max-width: 700px)">
 <meta name="robots" content="noindex, nofollow">
 <title>Care Medical Jiwar</title>
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -969,15 +968,12 @@ Who made things a little better</p>
   if (!menu) return;
   var toggles = document.querySelectorAll("[data-m-menu-toggle]");
   var header = document.querySelector(".m-header");
-  var theme = document.querySelector('meta[name="theme-color"]');
 
   function setOpen(open) {
     menu.classList.toggle("open", open);
     for (var i = 0; i < toggles.length; i++) {
       toggles[i].setAttribute("aria-expanded", open ? "true" : "false");
     }
-    // Keep Safari bottom bar from turning dark blue when menu opens
-    if (theme) theme.setAttribute("content", "#ffffff");
   }
 
   for (var i = 0; i < toggles.length; i++) {
