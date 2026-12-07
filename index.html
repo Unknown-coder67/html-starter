@@ -491,9 +491,9 @@ body {
         padding: 0 10px;
     }
     .m-only .value-lead .values-lead-title {
-        font-size: clamp(22px, 1.75vw, 32px);
-        font-weight: 400;  /* was: 600 */
-        font-family: var(--font-regular);
+        font-size: clamp(22px, 1.75vw, 32px); /* keep size */
+        font-family: var(--font) !important;   /* same as Care, etc. */
+        font-weight: 600 !important;           /* same as Care, etc. */
         line-height: 1.2;
         color: #08245B;
         white-space: nowrap;
