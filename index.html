@@ -128,6 +128,7 @@ body {
 .m-only .m-menu {
     position: fixed; z-index: 1100;
     top: calc(var(--m-safe-top) + 8px); right: 0; bottom: 0;
+    bottom: env(safe-area-inset-bottom, 0px);
     width: 64vw;
     background: #001538;
     backdrop-filter: none;
