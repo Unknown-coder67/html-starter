@@ -126,9 +126,11 @@ body {
     .m-only .m-menu-btn span { display: block; width: 24px; height: 3px; border-radius: 1.5px; background: #08245B; }
 
 .m-only .m-menu {
-    position: fixed; z-index: 1100;
-    top: calc(var(--m-safe-top) + 8px); right: 0; bottom: 0;
-    bottom: env(safe-area-inset-bottom, 0px);
+    position: fixed;
+    z-index: 1100;
+    top: calc(var(--m-safe-top) + 8px);
+    right: 0;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     width: 64vw;
     background: #001538;
     backdrop-filter: none;
