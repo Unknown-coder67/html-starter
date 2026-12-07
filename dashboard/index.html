@@ -333,22 +333,23 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const DEPARTMENTS = [
-    { code: "RECEPTION4",   name: "Reception" },
-    { code: "DUTY4",        name: "Duty Manager" },
-    { code: "ENCODER4",     name: "Encoder" },
-    { code: "DRIVERS4",     name: "Drivers" },
-    { code: "RCM4",         name: "Revenue Cycle Management" },
-    { code: "RESPIRATORY4", name: "Respiratory Therapy" },
-    { code: "RADIOLOGY4",   name: "Radiology" },
-    { code: "LAB4",         name: "Laboratory" },
-    { code: "ICU4",         name: "ICU Nurses" },
-    { code: "CATH4",        name: "Cath Lab" },
-    { code: "SECURITY4",    name: "Security" },
-    { code: "EDN4",         name: "ED Nurses" },
-    { code: "EDP4",         name: "ED Physicians" },
-    { code: "CCU4",         name: "CCU - ICU Physicians" },
-    { code: "PHAR4",        name: "Pharmacy" },
-    { code: "NASCOM4",      name: "Nascom" }
+    { code: "EDP4",       name: "ED Physicians" },
+    { code: "EDN4",       name: "ED Nursing" },
+    { code: "ICUP4",      name: "CCU - ICU Physicians" },
+    { code: "ICUN4",      name: "CCU - ICU Nursing" },
+    { code: "CATHP4",     name: "Cath Lab Physicians" },
+    { code: "CATHT4",     name: "Cath Lab Technicians" },
+    { code: "RAD4",       name: "Radiology" },
+    { code: "LAB4",       name: "Laboratory" },
+    { code: "RT4",        name: "Respiratory Therapy" },
+    { code: "PHAR4",      name: "Pharmacy" },
+    { code: "RCM4",       name: "Revenue Cycle Management" },
+    { code: "ENCODER4",   name: "Encoder" },
+    { code: "RECEPTION4", name: "Reception" },
+    { code: "DUTY4",      name: "Duty Manager" },
+    { code: "SECURITY4",  name: "Security" },
+    { code: "DRIVERS4",   name: "Drivers" },
+    { code: "NAS4",       name: "Nascom" }
 ];
 
 const NO_SELECTION_NAME = "No Employee Selected This Quarter";
@@ -411,7 +412,7 @@ async function loadData() {
             date: v.created_at || "",
             avatar: v.avatar_url || ""
         };
-    }).sort((a, b) => a.dept.localeCompare(b.dept));
+    }); // preserve order defined in DEPARTMENTS
 
     msg.style.display = "none";
     renderAll();
