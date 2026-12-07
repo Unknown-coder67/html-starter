@@ -2396,28 +2396,30 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const departmentCodes = {
+   "EDP4": "ED Physicians",
+   "EDN4": "ED Nursing",
+   "ICUP4": "CCU - ICU Physicians",
+   "ICUN4": "CCU - ICU Nursing",
+   "CATHP4": "Cath Lab Physicians",
+   "CATHT4": "Cath Lab Technicians",
+   "RAD4": "Radiology",
+   "LAB4": "Laboratory",
+   "RT4": "Respiratory Therapy",
+   "PHAR4": "Pharmacy",
+   "RCM4": "Revenue Cycle Management",
+   "ENCODER4": "Encoder",
    "RECEPTION4": "Reception",
    "DUTY4": "Duty Manager",
-   "ENCODER4": "Encoder",
-   /*"Quality4": "Quality",*/
-   "DRIVERS4": "Drivers",
-   "RCM4": "Revenue Cycle Management",
-   "RESPIRATORY4": "Respiratory Therapy",
-   "RADIOLOGY4": "Radiology",
-   "LABORATORY4": "Laboratory",
-   "ICU4": "Intensive Care Unit",
-   "CATH4": "Cath Lab",
    "SECURITY4": "Security",
-/* "INFORMATION4": "Information Technology",
+   "DRIVERS4": "Drivers",
+   "NAS4": "Nascom",
+/* "Quality4": "Quality",
+   "INFORMATION4": "Information Technology",
    "SUPPLY4": "Supply Chain",
-   "HUMAN4": "Human Resources",                        */
-   "EMERGENCY4": "Emergency Department",
-/* "FINANCE4": "Finance",                              */
-   "GENERAL4": "General Practice",
-   "PHARMACY4": "Pharmacy",
-/* "ANESTHESIA4": "Anesthesia",                        */
-   "NASCOM4": "Nascom",
-/* "CLINICAL4": "Clinical Nutrition",
+   "HUMAN4": "Human Resources",
+   "FINANCE4": "Finance",
+   "ANESTHESIA4": "Anesthesia",
+   "CLINICAL4": "Clinical Nutrition",
    "PHYSIOTHERAPY4": "Physiotherapy",
    "NURSING4": "Nursing Leadership & Education",
    "SOCIAL4": "Social Services"                        */
@@ -2428,6 +2430,7 @@ const departmentEmployees = {
        { name: "MOAYAD FELEMBAN", id: "17760" },
        { name: "ROTANA KOSHAK", id: "17762" },
        { name: "JOOD ALBESHRY", id: "17764" },
+       { name: "LOURA ALNAJAR", id: "23069" },
        { name: "AHMED ALDAJANI", id: "17759" }
    ],
    "Duty Manager": [
@@ -2435,7 +2438,6 @@ const departmentEmployees = {
        { name: "Hossam Banabilah", id: "17634" },
        { name: "Sohaib Andargiry", id: "17753" },
        { name: "Turki Ahmad", id: "17635" },
-       { name: "Abdulaziz Alandijani", id: "17626" }
    ],
    "Encoder": [
        { name: "Tala Shawly", id: "21716" },
@@ -2453,24 +2455,22 @@ const departmentEmployees = {
        { name: "Nawaf Albasarai", id: "1" },
        { name: "Bandar Aldadi", id: "1" },
        { name: "Yousef Atiah", id: "1" },
-       { name: "Mohd Kayyum", id: "1" },
-       { name: "Afsal Mullappally", id: "1" },
-       { name: "Rayan Alsindi", id: "1" }
    ],
    "Revenue Cycle Management": [
        { name: "Sohaib abdulrheem", id: "19810" },
        { name: "Nouf Almaqati", id: "21419" },
+       { name: "Hussam Khidir", id: "21633" },
        { name: "Razan Alhakami", id: "22402" }
    ],
    "Respiratory Therapy": [
        { name: "Abdulilah alzhrani", id: "1" },
        { name: "Mohammed Alghamdi", id: "1" },
        { name: "Asr Mofareh", id: "1" },
+       { name: "Rafal Abu Dark", id: "1" },
        { name: "Rawan Alkhayri", id: "1" }
    ],
    "Radiology": [
        { name: "Fahad Alnufaiai", id: "1" },
-       { name: "Ahmed Abdelkarim", id: "1" },
        { name: "Nawaf Alotaibi", id: "1" },
        { name: "Faisal Alkuhayli", id: "1" },
        { name: "Nadeera Saga", id: "1" }
@@ -2481,14 +2481,13 @@ const departmentEmployees = {
        { name: "Hamed Alsharif", id: "1" },
        { name: "Dana Alqurashi", id: "1" },
        { name: "Mohdi Aldajani", id: "1" },
-       { name: "Ahmed Saad", id: "1" }
+       { name: "Mamdouh Melibary", id: "1" }
    ],
-   "Intensive Care Unit": [
+   "CCU - ICU Nursing": [
        { name: "Jaseela Ongaloramma", id: "1" },
        { name: "Ahmed Mostafa", id: "1" },
        { name: "Abdelrehem Fahmy", id: "1" },
        { name: "Abdelrahman Ibrahim", id: "1" },
-       { name: "Shireentaj Kiresur", id: "1" },
        { name: "Soad Ali", id: "1" },
        { name: "Hameed Begum", id: "1" },
        { name: "Bushra Mohamed", id: "1" },
@@ -2520,21 +2519,20 @@ const departmentEmployees = {
        { name: "Shafi Zada", id: "1" },
        { name: "Islam Hegazy", id: "1" },
        { name: "Nasser Gamal", id: "1" },
+       { name: "Rehab Abdelfath", id: "1" },
+       { name: "Maysa Abdullaziz", id: "1" },
        { name: "Gehad Hamoud", id: "1" },
        { name: "Rohina Momtaz", id: "1" },
        { name: "Abdelghany Mahrous", id: "1" },
        { name: "Samar Fouad", id: "1" },
        { name: "Mohamed Ghonim", id: "1" },
-       { name: "Ramy Mohammed", id: "1" },
-       { name: "Mohamed Nada", id: "1" },
-       { name: "Bahaa Ezz", id: "1" },
-       { name: "Mohamed Ali", id: "1" }
-   ],
-   "Cath Lab": [
+       { name: "Eman Ali", id: "1" },
        { name: "Mahmood Mansour", id: "1" },
        { name: "Saman Aslam", id: "1" },
        { name: "Ali Atifah", id: "1" },
        { name: "Aly Alahjari", id: "1" },
+   ],
+   "Cath Lab Technicians": [
        { name: "Mohammed Alosaimi", id: "1" },
        { name: "Abdulaziz Aldahiri", id: "1" }
    ],
@@ -2553,10 +2551,7 @@ const departmentEmployees = {
    "Human Resources": [
        { name: "Mohammed Alsharif", id: "1" }
    ],*/
-   "Emergency Department": [
-       { name: "Abdeen Kunna", id: "1" },
-       { name: "Yasein Omer", id: "1" },
-       { name: "Atheer Alsulami", id: "1" },
+   "ED Nursing": [
        { name: "Negm Eid", id: "1" },
        { name: "Ahmed Younes", id: "1" },
        { name: "Eslam Bakr", id: "1" },
@@ -2591,27 +2586,39 @@ const departmentEmployees = {
        { name: "Muhammad Meling", id: "1" },
        { name: "Ahmed Kamal", id: "1" },
        { name: "Amal Saripada", id: "1" },
-       { name: "Taibah Alhamzah", id: "1" }
    ],
    /*"Finance": [
        { name: "Khalid Rawas", id: "1" },
        { name: "Mohamed Kalib", id: "1" }
    ],*/
-   "General Practice": [
+    "ED Physicians": [
        { name: "Abdullah Babaalghayth", id: "1" },
        { name: "Kamel Darwish", id: "1" },
        { name: "Nada Mohamed", id: "1" },
        { name: "Hana Abdi", id: "1" },
+       { name: "Taibah Alhamzah", id: "1" },
+       { name: "Ahmed Omran", id: "1" },
+       { name: "Aya Nofal", id: "1" },
+       { name: "Abdeen Kunna", id: "1" },
        { name: "Muna Hajabdullah", id: "1" }
+   ],
+    "CCU - ICU Physicians": [
+       { name: "Ramy Mohammed", id: "1" },
+       { name: "Mohamed Nada", id: "1" },
+       { name: "Bahaa Ezz", id: "1" },
+       { name: "Abdelrahman Tareq", id: "1" },
+       { name: "Samia El Azab", id: "1" }
+   ],
+    "Cath Lab Physicians": [
+       { name: "Mostafa Hagag", id: "1" },
+       { name: "Abdelkader Osman", id: "1" }
    ],
    "Pharmacy": [
        { name: "Wed Hassan", id: "1" },
-       { name: "Abdullah Abdullah", id: "1" },
        { name: "Maad Makkawi", id: "1" },
        { name: "Adi Alqurashi", id: "1" },
        { name: "Ahmed Almaghrabi", id: "1" },
        { name: "Abdulrahman Alghamdi", id: "1" },
-       { name: "Abdulrahman Baomar", id: "1" }
    ],
    /*"Anesthesia": [
        { name: "Abdelrahman Osman", id: "1" },
@@ -3480,7 +3487,7 @@ function getUniqueDepartments() {
             list.push({ code, name });
         }
     }
-    return list.sort((a, b) => a.name.localeCompare(b.name));
+    return list; // preserve order defined in departmentCodes
 }
 
 function renderDepartments(filter = "") {
