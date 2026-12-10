@@ -10,10 +10,7 @@
 <title>EOQ | Care Medical Jiwar</title>
 
 <script>
-/* One page file, two URLs:
-     jiwar.care/eoq/        -> department nomination
-     jiwar.care/executive   -> Executive (access code, department head, individual contributor)
-   The URL decides which one opens. eoq/index.html and executive/index.html are identical copies. */
+     
 (function () {
     var path = location.pathname.toLowerCase().replace(/\/index\.html$/, "").replace(/\/+$/, "");
     window.IS_EXEC_PAGE = (path === "/executive");
@@ -21,7 +18,7 @@
         document.documentElement.classList.add("is-exec-page");
         document.title = "Executive | Care Medical Jiwar";
     } else if (location.hash.toLowerCase() === "#executive") {
-        /* old link (jiwar.care/eoq/#executive) -> the real Executive page */
+
         location.replace("/executive");
     }
 })();
@@ -510,14 +507,13 @@ header {
 
 .step-panel.active { display: block; }
 
-/* /executive: the department-nomination steps are never used there */
 html.is-exec-page #step1,
 html.is-exec-page #step2,
 html.is-exec-page #step3,
 html.is-exec-page #step4,
 html.is-exec-page #step5 { display: none; }
 html.is-exec-page #pageHeaderTexts,
-html.is-exec-page #progressWrap { display: none; }   /* the Executive code shows/hides these itself with inline styles */
+html.is-exec-page #progressWrap { display: none; }
 
 @keyframes pageFade {
     from { opacity: 0; transform: translateY(35px); }
@@ -1321,8 +1317,6 @@ footer {
         max-width: 100% !important;
     }
 
-    /* Completely override desktop width/margin animation.
-       Keep the pane in normal flow so we can animate height + opacity + transform. */
     .reason-pane,
     .nominate-split.has-selection .reason-pane {
         flex: none !important;
@@ -1338,8 +1332,6 @@ footer {
         transform-origin: center top;
     }
 
-    /* Hidden / closed state – same 0.3s delay as open */
-/* Hidden / closed state – same 1.5s + ease-in-out as the page scroll */
 .reason-pane {
     display: flex !important;
     flex-direction: column;
@@ -1350,14 +1342,13 @@ footer {
     visibility: hidden;
     transform: translateY(120px);
     transition:
-        max-height 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0s,   /* matches easeInOutCubic */
+        max-height 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0s,
         opacity 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0s,
         margin-top 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0s,
         transform 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0s,
         visibility 0s linear 1.5s;
 }
 
-/* Open state – same curve so it accelerates with the scroll */
 .nominate-split.has-selection .reason-pane {
     max-height: 560px;
     opacity: 1;
@@ -3488,7 +3479,7 @@ function getUniqueDepartments() {
             list.push({ code, name });
         }
     }
-    return list; // preserve order defined in departmentCodes
+    return list;
 }
 
 function renderDepartments(filter = "") {
@@ -3733,14 +3724,12 @@ function renderEmployees(list) {
 }
 
 
-/* ===== Mobile helpers: 1.5s ease scroll + save/restore position ===== */
-let savedScrollYBeforeSelect = null;
 
 function easeInOutCubic(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
-function smoothScrollTo(targetY, duration = 1500) {   // 1.5 seconds
+function smoothScrollTo(targetY, duration = 1500) {
   const startY = window.scrollY;
   const distance = targetY - startY;
   if (Math.abs(distance) < 2) return;
@@ -3758,8 +3747,7 @@ function smoothScrollTo(targetY, duration = 1500) {   // 1.5 seconds
 
 function scrollListUnderHeaderAndRevealReason(splitId) {
   if (!window.matchMedia("(max-width: 1000px)").matches) return;
-
-  // save current position so we can restore on unselect
+  
   savedScrollYBeforeSelect = window.scrollY;
 
   requestAnimationFrame(() => {
@@ -3773,7 +3761,7 @@ function scrollListUnderHeaderAndRevealReason(splitId) {
       const headerH = header ? header.offsetHeight : 74;
       const rect = listPane.getBoundingClientRect();
       const targetY = window.scrollY + rect.top - headerH - 12;
-      smoothScrollTo(Math.max(0, targetY), 1500);   // 1.5 seconds – matches reason-pane
+      smoothScrollTo(Math.max(0, targetY), 1500);
     });
   });
 }
@@ -3781,7 +3769,7 @@ function scrollListUnderHeaderAndRevealReason(splitId) {
 function restoreScrollAfterUnselect() {
   if (!window.matchMedia("(max-width: 1000px)").matches) return;
   if (savedScrollYBeforeSelect === null) return;
-  smoothScrollTo(savedScrollYBeforeSelect, 1500);   // 1.5 seconds – matches reason-pane
+  smoothScrollTo(savedScrollYBeforeSelect, 1500);
   savedScrollYBeforeSelect = null;
 }
 
@@ -4238,7 +4226,6 @@ function setExecProgress(mode, step) {
     }
 }
 
-/* header EXECUTIVE button: on /eoq/ it is a normal link to /executive; on /executive it just resets to the access screen */
 function onExecutiveBtn(e) {
     if (window.IS_EXEC_PAGE) startExecutive(e);
 }
