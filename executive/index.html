@@ -770,9 +770,17 @@ html.is-exec-page #progressWrap { display: none; }   /* the Executive code shows
 }
 .criteria-body h3:first-child { margin-top: 0; }
 
-.criteria-body ol {
+.criteria-body ol,
+.criteria-body ul {
     padding-left: 22px;
     margin-bottom: 2px;
+    list-style: none;
+}
+.criteria-body .criteria-headline {
+    color: #0a3a7a;
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin: 4px 0 6px;
 }
 
 .criteria-body li {
@@ -1893,7 +1901,8 @@ input::placeholder, textarea::placeholder {
 .criteria-modal-body .criteria-section[dir="rtl"] {
     text-align: right;
 }
-.criteria-modal-body .criteria-section[dir="rtl"] ol {
+.criteria-modal-body .criteria-section[dir="rtl"] ol,
+.criteria-modal-body .criteria-section[dir="rtl"] ul {
     padding-right: 20px;
     padding-left: 0;
 }
@@ -1904,9 +1913,17 @@ input::placeholder, textarea::placeholder {
     margin: 14px 0 6px;
 }
 .criteria-modal-body .criteria-section:first-child h3 { margin-top: 0; }
-.criteria-modal-body ol {
+.criteria-modal-body ol,
+.criteria-modal-body ul {
     padding-left: 20px;
     margin: 0 0 4px;
+    list-style: none;
+}
+.criteria-modal-body .criteria-headline {
+    color: #0a3a7a;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin: 2px 0 6px;
 }
 .criteria-modal-body li {
     margin-bottom: 3px;
@@ -2742,6 +2759,7 @@ const departmentCriteria = {
   "Reception": [
     {
       title: "Key Performance Indicators",
+      headline: "KPI",
       items: [
         "77 - # of Quick Responses",
         "348 - Average Time to New Registration at Counter",
@@ -2757,6 +2775,7 @@ const departmentCriteria = {
     },
     {
       title: "Behavioral Competencies",
+      headline: "Competency",
       items: [
         "3 - Achievement Drive",
         "4 - Professionalism",
@@ -2771,6 +2790,7 @@ const departmentCriteria = {
   "Encoder": [
     {
       title: "Key Performance Indicators",
+      headline: "KPI",
       items: [
         "253 - Accuracy of Data During Bill Charges",
         "300 - Attendance and Punctuality",
@@ -2786,6 +2806,7 @@ const departmentCriteria = {
     },
     {
       title: "Behavioral Competencies",
+      headline: "Competency",
       items: [
         "3 - Achievement Drive",
         "4 - Professionalism",
@@ -2800,6 +2821,7 @@ const departmentCriteria = {
   "Security": [
     {
       title: "Key Performance Indicators",
+      headline: "KPI",
       items: [
         "357 - Average Training Hours",
         "607 - Employee Satisfaction % on Services",
@@ -2811,6 +2833,7 @@ const departmentCriteria = {
     },
     {
       title: "Behavioral Competencies",
+      headline: "Competency",
       items: [
         "3 - Achievement Drive",
         "4 - Professionalism",
@@ -2825,6 +2848,7 @@ const departmentCriteria = {
   "Drivers": [
     {
       title: "Key Performance Indicators",
+      headline: "KPI",
       items: [
         "152 - % of Equipment Efficiency",
         "193 - % of Task Accomplishment on Time",
@@ -2834,6 +2858,7 @@ const departmentCriteria = {
     },
     {
       title: "Behavioral Competencies",
+      headline: "Competency",
       items: [
         "3 - Achievement Drive",
         "4 - Professionalism",
@@ -2848,6 +2873,7 @@ const departmentCriteria = {
   "Duty Manager": [
     {
       title: "Key Performance Indicators",
+      headline: "KPI",
       items: [
         "56 - # New Initiatives & Projects",
         "64 - # of Encoding Audits",
@@ -2858,6 +2884,7 @@ const departmentCriteria = {
     },
     {
       title: "Behavioral Competencies",
+      headline: "Competency",
       items: [
         "4 - Professionalism",
         "8 - Flexibility & Responsiveness",
@@ -2871,6 +2898,7 @@ const departmentCriteria = {
   "Revenue Cycle Management": [
     {
       title: "Key Performance Indicators",
+      headline: "KPI",
       items: [
         "98 - % Communicating the Errors to (PSD) on Daily Basis",
         "118 - % of Claims Submission by 26th of the Month",
@@ -2886,6 +2914,7 @@ const departmentCriteria = {
     },
     {
       title: "Behavioral Competencies",
+      headline: "Competency",
       items: [
         "1 - Analytical Thinking",
         "2 - Conceptual Thinking",
@@ -2904,6 +2933,7 @@ const departmentCriteria = {
   "Respiratory Therapy": [
     {
       title: "Key Performance Indicators",
+      headline: "KPI",
       items: [
         "250 - Accuracy in Recording Services Provided and Level of Cooperation with the Service Encoder",
         "269 - Adherence to Infection Control Measures",
@@ -2916,6 +2946,7 @@ const departmentCriteria = {
     },
     {
       title: "Behavioral Competencies",
+      headline: "Competency",
       items: [
         "1 - Analytical Thinking",
         "2 - Conceptual Thinking",
@@ -2934,6 +2965,7 @@ const departmentCriteria = {
   "ED Physicians": [
     {
       title: "Key Performance Indicators",
+      headline: "KPI",
       items: [
         "138 - % of Completion of Assigned Tasks",
         "209 - % Proper Completion of Patient Files on Time",
@@ -2946,6 +2978,7 @@ const departmentCriteria = {
     },
     {
       title: "Behavioral Competencies",
+      headline: "Competency",
       items: [
         "1 - Analytical Thinking",
         "2 - Conceptual Thinking",
@@ -2965,6 +2998,7 @@ const departmentCriteria = {
   "Pharmacy": [
     {
       title: "Key Performance Indicators",
+      headline: "KPI",
       items: [
         "302 - Attendance of Dept. Development Program and Competency",
         "447 - Compliance of PTC Standards on Medicine Selection",
@@ -2978,6 +3012,7 @@ const departmentCriteria = {
     },
     {
       title: "Behavioral Competencies",
+      headline: "Competency",
       items: [
         "1 - Analytical Thinking",
         "2 - Conceptual Thinking",
@@ -2996,6 +3031,7 @@ const departmentCriteria = {
   "CCU - ICU Physicians": [
     {
       title: "Key Performance Indicators",
+      headline: "KPI",
       items: [
         "2088 - Accuracy and completeness of daily documentation - % of daily progress notes containing all mandatory items: diagnosis, ventilation mode, hemodynamic, fluids, lines, antimicrobial plan, and next-day plan.",
         "2089 - Timeliness and quality of endorsement/handover - % of shifts with proper written and verbal handover (using endorsed ICU handover sheet) completed before sign-out.",
@@ -3009,6 +3045,7 @@ const departmentCriteria = {
     },
     {
       title: "Behavioral Competencies",
+      headline: "Competency",
       items: [
         "1 - Analytical Thinking",
         "2 - Conceptual Thinking",
@@ -3027,6 +3064,7 @@ const departmentCriteria = {
   "Laboratory": [
     {
       title: "Key Performance Indicators",
+      headline: "KPI",
       items: [
         "479 - Compliance with Policy & Procedures",
         "499 - Corrected Report Compliance",
@@ -3042,6 +3080,7 @@ const departmentCriteria = {
     },
     {
       title: "Behavioral Competencies",
+      headline: "Competency",
       items: [
         "1 - Analytical Thinking",
         "2 - Conceptual Thinking",
@@ -3060,6 +3099,7 @@ const departmentCriteria = {
   "Radiology": [
     {
       title: "Key Performance Indicators",
+      headline: "KPI",
       items: [
         "239 - Ability to Accomplish Tasks Within Time Frame Given",
         "244 - Ability to Take Responsibility for the Allotted Work & Being Capable of Working Without Supervision and the Capacity to Perform Efficiently",
@@ -3079,6 +3119,7 @@ const departmentCriteria = {
     },
     {
       title: "Behavioral Competencies",
+      headline: "Competency",
       items: [
         "1 - Analytical Thinking",
         "2 - Conceptual Thinking",
@@ -3097,6 +3138,7 @@ const departmentCriteria = {
   "Cath Lab Physicians": [
     {
       title: "Key Performance Indicators",
+      headline: "KPI",
       items: [
         "340 - Average Patients Attended Per Month",
         "366 - Average Training Hours Achieved",
@@ -3116,6 +3158,7 @@ const departmentCriteria = {
     },
     {
       title: "Behavioral Competencies",
+      headline: "Competency",
       items: [
         "1 - Analytical Thinking",
         "2 - Conceptual Thinking",
@@ -3134,6 +3177,7 @@ const departmentCriteria = {
   "Cath Lab Technicians": [
     {
       title: "Key Performance Indicators",
+      headline: "KPI",
       items: [
         "366 - Average Training Hours Achieved",
         "733 - Infection Rate",
@@ -3143,6 +3187,7 @@ const departmentCriteria = {
     },
     {
       title: "Behavioral Competencies",
+      headline: "Competency",
       items: [
         "1 - Analytical Thinking",
         "2 - Conceptual Thinking",
@@ -3213,8 +3258,9 @@ function renderCriteriaHTML(sections) {
   return sections.map(sec => {
     const rtl = isArabicText(sec.title) || (sec.items && sec.items.some(isArabicText));
     const dirAttr = rtl ? ' dir="rtl" style="text-align:right;"' : '';
+    const headline = sec.headline ? `<h4 class="criteria-headline">${sec.headline}</h4>` : '';
     const items = sec.items.map(it => `<li>${it}</li>`).join("");
-    return `<div class="criteria-section"${dirAttr}><h3>${sec.title}</h3><ol>${items}</ol></div>`;
+    return `<div class="criteria-section"${dirAttr}><h3>${sec.title}</h3>${headline}<ul>${items}</ul></div>`;
   }).join("");
 }
 
